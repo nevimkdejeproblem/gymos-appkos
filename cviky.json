@@ -916,26 +916,6 @@
 "Hrudník k zemi, nahoře propni lokty."
 ]
 },
-"dips": {
-"db": "Dips - Triceps Version",
-"sim": false,
-"img": [
-"cviky/dips-triceps-version-0.jpg",
-"cviky/dips-triceps-version-1.jpg"
-],
-"p": [
-"triceps",
-"chest"
-],
-"s": [
-"fdelt"
-],
-"tips": [
-"Trup víc vzpřímený = víc triceps.",
-"Dolů zhruba do 90° v loktech.",
-"Nahoře propni ruce, nehoupej se."
-]
-},
 "skull crusher": {
 "db": "EZ-Bar Skullcrusher",
 "sim": false,
@@ -1166,5 +1146,26 @@
 "Povoluj pomalu.",
 "Ideálně doma, ne před tréninkem."
 ]
+},
+"KLIKY NA BRADLECH": {
+"db": "Dips - Triceps Version",
+"sim": false,
+"img": [
+"cviky/dips-triceps-version-0.jpg",
+"cviky/dips-triceps-version-1.jpg"
+],
+"p": [
+"triceps",
+"chest"
+],
+"s": [
+"fdelt"
+],
+"tips": [
+"Trup víc vzpřímený = víc triceps.",
+"Dolů zhruba do 90° v loktech.",
+"Nahoře propni ruce, nehoupej se."
+],
+"yt": "dips triceps"
 }
 }

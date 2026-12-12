@@ -39,7 +39,7 @@ BICEPS
 normal curl; 3; 8-12; barbell strict curl, ez-bar curl, dumbbell curl
 peak focused curl; 3; 12-15; concentration curl, preacher curl
 TRICEPS
-lateral head isolation; 3; 12-15; triceps pushdown, pushups, dips
+lateral head isolation; 3; 12-15; triceps pushdown, pushups, KLIKY NA BRADLECH
 overhead extension; 3; 12-15; skull crusher, overhead triceps extension (cable), overhead triceps extension (dumbbell)
 SHOULDERS
 lateral raise; 3; 15-20; dumbbell lateral raise, cable lateral raise
@@ -74,7 +74,7 @@ overhead press; 3; 8-12; overhead press (barbell), overhead press (dumbbells), s
 BICEPS
 brachialis curl; 3; 12-15; hammer curl, reverse curl (overhand grip)
 TRICEPS
-lateral head isolation; 3; 12-15; triceps pushdown, pushups, dips
+lateral head isolation; 3; 12-15; triceps pushdown, pushups, KLIKY NA BRADLECH
 overhead extension; 3; 12-15; skull crusher, overhead triceps extension (cable), overhead triceps extension (dumbbell)
 SHOULDERS
 lateral raise; 3; 15-20; dumbbell lateral raise, cable lateral raise

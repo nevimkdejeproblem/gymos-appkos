@@ -31,12 +31,23 @@ function toast(msg) {
 }
 
 /* ---------- data ---------- */
+const RENAMES = { 'dips': 'KLIKY NA BRADLECH' };
+function migrate(d) {
+  const fix = e => { if (e && RENAMES[e.ex]) e.ex = RENAMES[e.ex]; };
+  (d.workouts || []).forEach(w => w.entries.forEach(fix)); if (d.current) d.current.entries.forEach(fix);
+  Object.keys(d.favs || {}).forEach(k => { if (RENAMES[d.favs[k]]) d.favs[k] = RENAMES[d.favs[k]]; });
+  return d;
+}
 let S = load();
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (d && d.v === 1) return Object.assign(blank(), d);
-  } catch (e) { /* poškozená data – začneme znovu */ }
+    if (d && d.v === 1) return migrate(Object.assign(blank(), d));
+  } catch (e) {
+    // data se nepodařilo načíst – původní text uložíme stranou, ať se nic neztratí
+    try { const raw = localStorage.getItem(STORE_KEY); if (raw) localStorage.setItem(STORE_KEY + '_zaloha_' + Date.now(), raw); } catch (e2) { /* nic */ }
+    console.error('Gymos: chyba načtení dat', e);
+  }
   return blank();
 }
 function blank() { return { v: 1, favs: {}, workouts: [], current: null, cardio: [], body: [], lastBackup: null, cfg: {} }; }
@@ -113,7 +124,7 @@ function muscleMap(p, s) {
 }
 function infoSheet(name, onBack) {
   const c = CVIKY[name];
-  const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' exercise form');
+  const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(((CVIKY[name] && CVIKY[name].yt) || name) + ' exercise form');
   const back = onBack ? `<button class="btn btn-big" data-back style="margin-top:8px">← Zpět na výběr cviku</button>` : '';
   if (!c) return openSheet(`<h3 style="text-transform:capitalize">${esc(name)}</h3>
     <p class="muted">K tomuhle cviku zatím nemám fotky ani návod.</p>
@@ -969,7 +980,7 @@ function importBackup(file) {
         async ev => {
           if (!ev.target.closest('[data-yes]')) return;
           const { photos, ...rest } = d;
-          S = Object.assign(blank(), rest); save();
+          S = migrate(Object.assign(blank(), rest)); save();
           try { await photosClear(); for (const p of ph) await photoPut({ id: p.id, date: p.date, ts: p.ts, blob: await dataURLToBlob(p.data) }); } catch (e) { toast('⚠️ Fotky se nepodařilo nahrát'); }
           closeSheet(); render(); toast('✅ Záloha nahrána');
         });
