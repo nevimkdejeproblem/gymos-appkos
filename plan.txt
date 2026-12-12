@@ -1,0 +1,88 @@
+# MŮJ PLÁN – Gymos Appkos
+# Jak upravit: na GitHubu klikni na tužku ✏️, uprav a dej "Commit changes".
+#
+# Pravidla zápisu:
+#   === Název dne              → začátek tréninkového dne (pořadí dnů = pořadí střídání)
+#   PARTIE                     → nadpis svalové partie (řádek bez středníku)
+#   typ; série; opakování; cvik A, cvik B, cvik C
+#                              → jeden cvik v plánu, oddělené středníkem ;
+#                                možnosti cviků oddělené čárkou ,
+#   Řádky začínající # jsou poznámky a appka je ignoruje.
+
+=== Bench 1
+CHEST
+horizontal push; 3; 5-8; barbell bench press, dumbbell bench press, weighted pushup
+incline push; 3; 8-12; barbell incline bench press, dumbbell incline bench press, weighted decline pushup
+isolation; 3; 12-20; dumbbell flies, cable flies
+BACK
+vertical pull; 3; 8-12; pull up, chin up, lat pulldown machine
+vertical pull; 3; 12-15; straight arm pulldown, pullover
+horizontal pull; 3; 8-12; barbell row, dumbbell row
+
+=== Legs 1
+QUADS
+squat; 3; 5-8; back squat, front squat
+isolation; 3; 8-12; leg press, hack squat, leg extensions
+HAMSTRINGS
+hip hinge; 3; 8-12; romanian deadlift, stiff leg deadlift, good mornings
+GLUTES
+lunges (each leg); 3; 15; lunges, glute kickbacks
+HAMSTRINGS
+hamstring curl; 3; 12-15; hamstring curls, nordic hamstring curls
+CALVES
+calf raise; 3; 15-30; calf raise machine, standing calf raise (plate/stairs)
+
+=== Ruce 1
+SHOULDERS
+overhead press; 3; 5-8; overhead press (barbell), overhead press (dumbbells), seated overhead press
+BICEPS
+normal curl; 3; 8-12; barbell strict curl, ez-bar curl, dumbbell curl
+peak focused curl; 3; 12-15; concentration curl, preacher curl
+TRICEPS
+lateral head isolation; 3; 12-15; triceps pushdown, pushups, dips
+overhead extension; 3; 12-15; skull crusher, overhead triceps extension (cable), overhead triceps extension (dumbbell)
+SHOULDERS
+lateral raise; 3; 15-20; dumbbell lateral raise, cable lateral raise
+rear delt; 3; 15-20; rear delt fly, reverse pec deck, facepull
+
+=== Bench 2
+BACK
+horizontal pull; 3; 5-8; barbell row, dumbbell row
+horizontal pull; 3; 8-12; meadows row, seated cable row, one arm dumbbell row
+vertical pull; 3; 8-12; pull up, chin up, lat pulldown machine
+CHEST
+incline push; 3; 5-8; barbell incline bench press, dumbbell incline bench press, weighted decline pushup
+horizontal push; 3; 12-15; barbell bench press, dumbbell bench press, weighted pushup
+isolation; 3; 12-20; dumbbell flies, cable flies
+
+=== Legs 2
+HAMSTRINGS
+hip hinge; 3; 8-12; romanian deadlift, stiff leg deadlift, good mornings
+GLUTES
+hip thrust; 3; 8-12; barbell hip thrust, hip thrust machine
+QUADS
+squat; 3; 8-12; back squat, front squat
+isolation; 3; 12-15; leg press, hack squat, leg extensions
+CALVES
+calf raise; 3; 15-30; calf raise machine, standing calf raise (plate/stairs)
+
+=== Ruce 2
+BICEPS
+normal curl; 3; 8-12; barbell strict curl, ez-bar curl, dumbbell curl
+SHOULDERS
+overhead press; 3; 8-12; overhead press (barbell), overhead press (dumbbells), seated overhead press
+BICEPS
+brachialis curl; 3; 12-15; hammer curl, reverse curl (overhand grip)
+TRICEPS
+lateral head isolation; 3; 12-15; triceps pushdown, pushups, dips
+overhead extension; 3; 12-15; skull crusher, overhead triceps extension (cable), overhead triceps extension (dumbbell)
+SHOULDERS
+lateral raise; 3; 15-20; dumbbell lateral raise, cable lateral raise
+rear delt; 3; 15-20; rear delt fly, reverse pec deck, facepull
+
+# Volitelné doplňky na konec tréninku (tlačítko "+ Přidat cvik")
+=== EXTRA
+ABS
+abs; 3; 8-15; cable crunch, machine crunch, weighted sit-ups
+FOREARMS
+forearms; 3; 8-12; wrist curls, grippers
