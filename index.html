@@ -31,6 +31,11 @@
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet-body" id="sheet-body"></div>
 </div>
+<div id="timer" class="timer hidden" role="timer" aria-live="polite">
+  <div class="timer-bar"><div id="timer-bar"></div></div>
+  <div class="row between" style="flex-wrap:nowrap"><span>⏱ <b id="timer-v">1:30</b></span>
+    <span class="row" style="flex-wrap:nowrap"><button class="btn-sm" onclick="TIMER && (TIMER.end += 15000, TIMER.total += 15)">+15 s</button><button class="btn-sm" onclick="stopTimer()">✕</button></span></div>
+</div>
 <div id="tip" class="tip hidden"></div>
 <div id="toast" class="toast hidden"></div>
 

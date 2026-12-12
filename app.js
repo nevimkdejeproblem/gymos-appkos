@@ -2,6 +2,9 @@
 'use strict';
 
 const STORE_KEY = 'gymos_v1';
+const REST_DEFAULT = 90; // pauza 1:30
+const REST_STEP = 15;
+const mmss = sec => `${Math.floor(sec / 60)}:${String(Math.max(0, Math.round(sec % 60))).padStart(2, '0')}`;
 const PLAN_CACHE_KEY = 'gymos_plan_txt';
 const EXTRA_DAY = 'EXTRA';
 
@@ -169,7 +172,7 @@ function renderTrenink() {
 
 function makeEntry(slot, ex, extra = false) {
   const e = { key: slot.key, part: slot.part, type: slot.type, ex, min: slot.min, max: slot.max, sets: [], note: '', extra };
-  for (let i = 0; i < slot.sets; i++) e.sets.push({ w: '', r: '' });
+  for (let i = 0; i < slot.sets; i++) e.sets.push({ w: '', r: '', p: REST_DEFAULT });
   prefill(e);
   return e;
 }
@@ -211,7 +214,7 @@ function renderWorkout() {
         </div>
         <div data-last></div>
         ${i === firstIdx ? `<div class="warm" data-warm></div>` : ''}
-        <div class="sets">${e.sets.map((s, j) => setRow(e, s, j)).join('')}</div>
+        <div class="sets">${e.sets.map((s, j) => setRow(e, s, j) + (j < e.sets.length - 1 ? restRow(s, j) : '')).join('')}</div>
         <div class="row" style="margin-top:8px">
           <button class="btn-sm btn-ghost" data-act="addset">＋ série</button>
           ${e.sets.length > 1 ? `<button class="btn-sm btn-ghost" data-act="delset">− série</button>` : ''}
@@ -235,7 +238,13 @@ function renderWorkout() {
     if (a === 'extra') return extraSheet();
     if (a === 'swap') return swapSheet(i);
     const e = w.entries[i];
-    if (a === 'addset') { const l = e.sets[e.sets.length - 1]; e.sets.push({ w: l ? l.w : '', r: '' }); }
+    if (a === 'addset') { const l = e.sets[e.sets.length - 1]; e.sets.push({ w: l ? l.w : '', r: '', p: REST_DEFAULT }); }
+    if (a === 'p-minus' || a === 'p-plus' || a === 'p-start') {
+      const j = +b.dataset.j, st = e.sets[j]; if (st.p == null) st.p = REST_DEFAULT;
+      if (a === 'p-start') return startTimer(st.p);
+      st.p = Math.min(600, Math.max(15, st.p + (a === 'p-plus' ? REST_STEP : -REST_STEP)));
+      b.closest('.rest').querySelector('.rest-v').textContent = mmss(st.p); save(); return;
+    }
     if (a === 'delset') e.sets.pop();
     if (a === 'delex') w.entries.splice(i, 1);
     save(); renderWorkout();
@@ -255,6 +264,47 @@ function renderWorkout() {
     save(); updateEntryInfo(i);
   };
 }
+function restRow(s, j) {
+  return `<div class="rest"><span class="muted small">⏱ pauza</span>
+    <button class="btn-sm" data-act="p-minus" data-j="${j}" aria-label="Kratší pauza">−</button>
+    <b class="rest-v">${mmss(s.p == null ? REST_DEFAULT : s.p)}</b>
+    <button class="btn-sm" data-act="p-plus" data-j="${j}" aria-label="Delší pauza">＋</button>
+    <button class="btn-sm btn-primary" data-act="p-start" data-j="${j}">▶ Start</button></div>`;
+}
+
+/* ---------- odpočet pauzy ---------- */
+let TIMER = null;
+function startTimer(sec) {
+  stopTimer(true);
+  try { if (!startTimer.ctx) startTimer.ctx = new (window.AudioContext || window.webkitAudioContext)(); startTimer.ctx.resume(); } catch (e) { /* bez zvuku */ }
+  TIMER = { end: Date.now() + sec * 1000, total: sec };
+  $('#timer').classList.remove('hidden', 'done'); document.body.classList.add('has-timer');
+  tickTimer(); TIMER.iv = setInterval(tickTimer, 250);
+}
+function tickTimer() {
+  if (!TIMER) return;
+  const left = Math.max(0, (TIMER.end - Date.now()) / 1000);
+  $('#timer-v').textContent = mmss(Math.ceil(left));
+  $('#timer-bar').style.width = (100 * left / TIMER.total) + '%';
+  if (left <= 0) {
+    clearInterval(TIMER.iv); TIMER = null;
+    $('#timer').classList.add('done'); $('#timer-v').textContent = 'Jdeme na to! 💪';
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+    beep();
+    setTimeout(() => { if (!TIMER) { $('#timer').classList.add('hidden'); document.body.classList.remove('has-timer'); } }, 6000);
+  }
+}
+function stopTimer(silent) { if (TIMER) clearInterval(TIMER.iv); TIMER = null; if (!silent) { $('#timer').classList.add('hidden'); document.body.classList.remove('has-timer'); } }
+function beep() {
+  const ctx = startTimer.ctx; if (!ctx) return;
+  [0, .35, .7].forEach(t => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(.0001, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, ctx.currentTime + t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + t + .25); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .3);
+  });
+}
+document.addEventListener('visibilitychange', tickTimer);
+
 function setRow(e, s, j) {
   const lp = lastPerf(e.ex, e.min, e.max);
   const prev = lp && lp.sameRange ? doneSets(lp.e)[j] : null;
@@ -407,7 +457,7 @@ function showDetail(id) {
     ${w.rating ? `<div class="muted small">Náročnost ${w.rating}/10</div>` : ''}
     ${w.note ? `<p>📝 ${esc(w.note)}</p>` : ''}
     <table><tr><th>Cvik</th><th>Série</th></tr>
-    ${w.entries.map(e => `<tr><td style="text-transform:capitalize">${esc(e.ex)}${e.note ? `<br><span class="muted small">📝 ${esc(e.note)}</span>` : ''}</td><td>${esc(compactStr(e))}</td></tr>`).join('')}</table>
+    ${w.entries.map(e => `<tr><td style="text-transform:capitalize">${esc(e.ex)}${e.note ? `<br><span class="muted small">📝 ${esc(e.note)}</span>` : ''}</td><td>${esc(compactStr(e))}${e.sets.length > 1 ? `<br><span class="muted small">⏱ ${e.sets.slice(0, -1).map(x => mmss(x.p == null ? REST_DEFAULT : x.p)).join(' · ')}</span>` : ''}</td></tr>`).join('')}</table>
     <div class="row" style="margin-top:14px">
       <button class="btn grow" data-edit>✏️ Upravit</button>
       <button class="btn btn-danger" data-del>🗑 Smazat</button>
@@ -807,7 +857,7 @@ function renderNastaveni() {
     </div>
     <div class="card">
       <h3>ℹ️ O appce</h3>
-      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 2 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
+      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 3 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
       <button class="btn btn-danger btn-sm" data-act="wipe">Smazat všechna data</button>
     </div>`;
   v.onchange = ev => {
