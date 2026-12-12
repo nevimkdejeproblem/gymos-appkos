@@ -1,0 +1,50 @@
+# ŽENSKÝ PLÁN – Gymos Appkos (NÁVRH – ještě ho společně doladíme)
+# Cíl: zhubnout / být fit. Důraz na nohy, zadek, břicho a záda, ruce méně, bez benche.
+# 3 dny dokola: Nohy + zadek A → Záda + ramena → Nohy + zadek B
+# Pravidla zápisu jsou stejná jako v plan.txt (=== den, PARTIE, typ; série; opakování; cviky).
+
+=== Nohy + zadek A
+GLUTES
+hip thrust; 3; 8-12; barbell hip thrust, hip thrust machine
+QUADS
+squat; 3; 8-12; back squat, leg press, hack squat
+HAMSTRINGS
+hip hinge; 3; 10-12; romanian deadlift, stiff leg deadlift
+GLUTES
+kickback; 3; 12-15; glute kickbacks
+ABS
+abs; 3; 12-15; cable crunch, machine crunch, weighted sit-ups
+
+=== Záda + ramena
+BACK
+vertical pull; 3; 10-12; lat pulldown machine, chin up, pull up
+horizontal pull; 3; 10-12; seated cable row, one arm dumbbell row
+vertical pull; 3; 12-15; straight arm pulldown, pullover
+SHOULDERS
+lateral raise; 3; 12-15; dumbbell lateral raise, cable lateral raise
+rear delt; 3; 12-15; facepull, reverse pec deck, rear delt fly
+ARMS
+triceps; 2; 12-15; triceps pushdown, overhead triceps extension (cable)
+biceps; 2; 12-15; dumbbell curl, hammer curl
+ABS
+abs; 3; 12-15; cable crunch, machine crunch, weighted sit-ups
+
+=== Nohy + zadek B
+HAMSTRINGS
+hamstring curl; 3; 10-15; hamstring curls
+GLUTES
+lunges (each leg); 3; 12; lunges
+QUADS
+leg press; 3; 12-15; leg press, hack squat
+isolation; 3; 12-15; leg extensions
+GLUTES
+hip thrust; 3; 12-15; hip thrust machine, barbell hip thrust
+CALVES
+calf raise; 3; 15-20; calf raise machine, standing calf raise (plate/stairs)
+
+# Volitelné doplňky na konec tréninku (tlačítko "+ Přidat cvik")
+=== EXTRA
+ABS
+abs; 3; 12-15; cable crunch, machine crunch, weighted sit-ups
+FOREARMS
+forearms; 3; 8-12; wrist curls

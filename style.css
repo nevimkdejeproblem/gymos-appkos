@@ -178,3 +178,4 @@ body.has-timer { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
 .mmap text { fill: var(--muted); font-size: 8px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .tips { margin: 0; padding-left: 20px; } .tips li { margin-bottom: 6px; }
+.plan-opt { padding: 14px; } .plan-opt b { font-weight: 650; }

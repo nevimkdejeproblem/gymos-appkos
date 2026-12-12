@@ -6,6 +6,13 @@ const REST_DEFAULT = 90; // pauza 1:30
 const REST_STEP = 15;
 const mmss = sec => `${Math.floor(sec / 60)}:${String(Math.max(0, Math.round(sec % 60))).padStart(2, '0')}`;
 const PLAN_CACHE_KEY = 'gymos_plan_txt';
+const PLANS = [
+  { id: 'arnold', file: 'plan.txt', icon: '💪', name: 'Klučičí plán', sub: 'Arnold split',
+    desc: '6 tréninků dokola: Bench, Legs a Ruce (verze 1 a 2). Hrudník a záda, nohy, ramena a ruce.' },
+  { id: 'zena', file: 'plan-zena.txt', icon: '🍑', name: 'Ženský plán', sub: 'Nohy, zadek, záda, břicho',
+    desc: '3 tréninky dokola: Nohy + zadek A, Záda + ramena, Nohy + zadek B. Ruce méně, bez benche. (Zatím návrh.)' },
+];
+const planDef = () => PLANS.find(p => p.id === S.planId) || PLANS[0];
 const EXTRA_DAY = 'EXTRA';
 
 /* ---------- pomocné funkce ---------- */
@@ -36,6 +43,7 @@ function migrate(d) {
   const fix = e => { if (e && RENAMES[e.ex]) e.ex = RENAMES[e.ex]; };
   (d.workouts || []).forEach(w => w.entries.forEach(fix)); if (d.current) d.current.entries.forEach(fix);
   Object.keys(d.favs || {}).forEach(k => { if (RENAMES[d.favs[k]]) d.favs[k] = RENAMES[d.favs[k]]; });
+  if (!d.planId && ((d.workouts || []).length || d.current)) d.planId = 'arnold'; // kdo už trénoval, má Arnold split
   return d;
 }
 let S = load();
@@ -148,12 +156,12 @@ function infoSheet(name, onBack) {
 }
 
 async function loadPlan() {
-  let txt = null;
+  let txt = null; const P = planDef(), key = PLAN_CACHE_KEY + (P.id === 'arnold' ? '' : '_' + P.id);
   try {
-    const r = await fetch('plan.txt?t=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) { txt = await r.text(); localStorage.setItem(PLAN_CACHE_KEY, txt); }
+    const r = await fetch(P.file + '?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { txt = await r.text(); localStorage.setItem(key, txt); }
   } catch (e) { /* offline */ }
-  if (!txt) txt = localStorage.getItem(PLAN_CACHE_KEY) || '';
+  if (!txt) txt = localStorage.getItem(key) || '';
   PLAN = parsePlan(txt);
 }
 const dayByName = n => PLAN.days.find(d => d.name === n);
@@ -220,8 +228,23 @@ function closeSheet() { $('#sheet').classList.add('hidden'); $('#sheet-body').in
 /* =========================================================
    TRÉNINK
    ========================================================= */
+function planPicker(first) {
+  return `<div class="card">
+    ${first ? `<h2 style="margin:0 0 4px">Vítej v Gymos Appkos 💪</h2><p class="muted" style="margin-top:0">Jaký plán chceš používat? Appka ti ho pak bude vždycky rovnou otevírat. Změnit ho můžeš kdykoli v Nastavení.</p>`
+      : `<h3>Vyber plán</h3>`}
+    <div class="list">${PLANS.map(p => `<button class="btn opt plan-opt ${!first && p.id === S.planId ? 'cur' : ''}" data-plan="${p.id}">
+      <span><span style="font-size:26px">${p.icon}</span> <b style="font-size:18px">${esc(p.name)}</b> <span class="muted small">· ${esc(p.sub)}</span><br>
+      <span class="muted small">${esc(p.desc)}</span></span>${!first && p.id === S.planId ? '<span>✓</span>' : '<span class="muted">›</span>'}</button>`).join('')}</div>
+  </div>`;
+}
+async function choosePlan(id) {
+  S.planId = id; save(); await loadPlan(); closeSheet(); TAB = 'trenink';
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('active', x.dataset.tab === 'trenink'));
+  render(); window.scrollTo(0, 0); toast(`✅ ${planDef().name} vybrán`);
+}
 function renderTrenink() {
   const v = $('#view');
+  if (!S.planId) { v.innerHTML = planPicker(true); v.onclick = ev => { const b = ev.target.closest('[data-plan]'); if (b) choosePlan(b.dataset.plan); }; return; }
   if (S.current) return renderWorkout();
   if (!PLAN.days.length) { v.innerHTML = `<div class="card">Plán se nepodařilo načíst. Zkontroluj soubor <b>plan.txt</b>.</div>`; return; }
   const next = nextDayName();
@@ -921,6 +944,11 @@ function renderNastaveni() {
       </div>
     </div>
     <div class="card">
+      <h3>📋 Tréninkový plán</h3>
+      <div class="row between" style="flex-wrap:nowrap"><span>${planDef().icon} <b>${esc(planDef().name)}</b> <span class="muted small">· ${esc(planDef().sub)}</span></span>
+        <button class="btn-sm" data-act="plan">Změnit</button></div>
+    </div>
+    <div class="card">
       <h3>🏃 Kardio</h3>
       <div class="grid2">
         <div class="field"><label>Denní cíl (min)</label><input data-cfg="goal" inputmode="numeric" value="${cfg().goal}"></div>
@@ -937,11 +965,11 @@ function renderNastaveni() {
         ${d.slots.map(sl => `<div class="field"><label>${esc(sl.part)} · ${esc(sl.type)} · ${sl.min === sl.max ? sl.min : sl.min + '–' + sl.max}</label>
           <select data-fav="${esc(sl.key)}">${sl.options.map(o => `<option ${o === favFor(sl) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}
       </details>`).join('')}
-      <p class="muted small">Samotný plán (dny, série, opakování, možnosti cviků) upravíš v souboru <b>plan.txt</b> na GitHubu přes tužku ✏️.</p>
+      <p class="muted small">Samotný plán (dny, série, opakování, možnosti cviků) upravíš v souboru <b>${planDef().file}</b> na GitHubu přes tužku ✏️.</p>
     </div>
     <div class="card">
       <h3>ℹ️ O appce</h3>
-      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 4 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
+      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 5 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
       <button class="btn btn-danger btn-sm" data-act="wipe">Smazat všechna data</button>
     </div>`;
   v.onchange = ev => {
@@ -953,6 +981,10 @@ function renderNastaveni() {
   v.onclick = ev => {
     const a = ev.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'export') exportBackup();
+    if (a.dataset.act === 'plan') {
+      if (S.current) return toast('Nejdřív dokonči nebo zruš rozdělaný trénink');
+      openSheet(planPicker(false) + `<button class="btn btn-big btn-ghost" data-close>Zavřít</button>`, e2 => { const b = e2.target.closest('[data-plan]'); if (b) choosePlan(b.dataset.plan); });
+    }
     if (a.dataset.act === 'wipe') openSheet(`<h3>Smazat všechna data?</h3><p class="muted">Smaže všechny tréninky, kardio, vážení i fotky v tomhle prohlížeči. Nejdřív si stáhni zálohu!</p>
       <button class="btn btn-big btn-danger" data-yes>Ano, smazat vše</button><button class="btn btn-big btn-ghost" data-close style="margin-top:8px">Zpět</button>`,
       e2 => { if (e2.target.closest('[data-yes]')) { S = blank(); save(); photosClear().catch(() => {}); closeSheet(); render(); toast('Data smazána'); } });
@@ -980,7 +1012,7 @@ function importBackup(file) {
         async ev => {
           if (!ev.target.closest('[data-yes]')) return;
           const { photos, ...rest } = d;
-          S = migrate(Object.assign(blank(), rest)); save();
+          S = migrate(Object.assign(blank(), rest)); save(); await loadPlan();
           try { await photosClear(); for (const p of ph) await photoPut({ id: p.id, date: p.date, ts: p.ts, blob: await dataURLToBlob(p.data) }); } catch (e) { toast('⚠️ Fotky se nepodařilo nahrát'); }
           closeSheet(); render(); toast('✅ Záloha nahrána');
         });
