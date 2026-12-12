@@ -7,9 +7,9 @@ const REST_STEP = 15;
 const mmss = sec => `${Math.floor(sec / 60)}:${String(Math.max(0, Math.round(sec % 60))).padStart(2, '0')}`;
 const PLAN_CACHE_KEY = 'gymos_plan_txt';
 const PLANS = [
-  { id: 'arnold', file: 'plan.txt', icon: '💪', name: 'Klučičí plán', sub: 'Arnold split',
+  { id: 'arnold', file: 'plan.txt', icon: '💪', name: 'Klčo plán', sub: 'Arnold split',
     desc: '6 tréninků dokola: Bench, Legs a Ruce (verze 1 a 2). Hrudník a záda, nohy, ramena a ruce.' },
-  { id: 'zena', file: 'plan-zena.txt', icon: '🍑', name: 'Ženský plán', sub: 'Nohy, zadek, záda, břicho',
+  { id: 'zena', file: 'plan-zena.txt', icon: '🍑', name: 'Žena plán', sub: 'spodek > vršek',
     desc: '3 tréninky dokola: Nohy + zadek A, Záda + ramena, Nohy + zadek B. Ruce méně, bez benche. (Zatím návrh.)' },
 ];
 const planDef = () => PLANS.find(p => p.id === S.planId) || PLANS[0];
@@ -233,7 +233,7 @@ function planPicker(first) {
     ${first ? `<h2 style="margin:0 0 4px">Vítej v Gymos Appkos 💪</h2><p class="muted" style="margin-top:0">Jaký plán chceš používat? Appka ti ho pak bude vždycky rovnou otevírat. Změnit ho můžeš kdykoli v Nastavení.</p>`
       : `<h3>Vyber plán</h3>`}
     <div class="list">${PLANS.map(p => `<button class="btn opt plan-opt ${!first && p.id === S.planId ? 'cur' : ''}" data-plan="${p.id}">
-      <span><span style="font-size:26px">${p.icon}</span> <b style="font-size:18px">${esc(p.name)}</b> <span class="muted small">· ${esc(p.sub)}</span><br>
+      <span><span style="font-size:26px">${p.icon}</span> <b style="font-size:18px">${esc(p.name)}</b> <span class="muted small">(${esc(p.sub)})</span><br>
       <span class="muted small">${esc(p.desc)}</span></span>${!first && p.id === S.planId ? '<span>✓</span>' : '<span class="muted">›</span>'}</button>`).join('')}</div>
   </div>`;
 }
@@ -945,7 +945,7 @@ function renderNastaveni() {
     </div>
     <div class="card">
       <h3>📋 Tréninkový plán</h3>
-      <div class="row between" style="flex-wrap:nowrap"><span>${planDef().icon} <b>${esc(planDef().name)}</b> <span class="muted small">· ${esc(planDef().sub)}</span></span>
+      <div class="row between" style="flex-wrap:nowrap"><span>${planDef().icon} <b>${esc(planDef().name)}</b> <span class="muted small">(${esc(planDef().sub)})</span></span>
         <button class="btn-sm" data-act="plan">Změnit</button></div>
     </div>
     <div class="card">
