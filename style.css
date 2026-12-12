@@ -171,3 +171,4 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .timer.done { border-color: var(--good); background: #173322; }
 .timer.done .timer-bar div { background: var(--good); }
 body.has-timer { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+.tag-c { display: inline-block; margin-top: 4px; font-size: 13px; color: #f3a57c; background: rgba(231,102,36,.15); padding: 2px 8px; border-radius: 999px; }

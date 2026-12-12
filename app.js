@@ -147,7 +147,7 @@ function renderTrenink() {
   if (!PLAN.days.length) { v.innerHTML = `<div class="card">Plán se nepodařilo načíst. Zkontroluj soubor <b>plan.txt</b>.</div>`; return; }
   const next = nextDayName();
   const recent = [...S.workouts].sort(byDateDesc).slice(0, 8);
-  v.innerHTML = cardioCard() + `
+  v.innerHTML = `
     <div class="card">
       <div class="muted small">Další na řadě</div>
       <h2 style="margin:4px 0 12px">${esc(next)}</h2>
@@ -155,11 +155,12 @@ function renderTrenink() {
       <div class="muted small" style="margin:14px 0 8px">Nebo vyber jiný den:</div>
       <div class="chips">${PLAN.days.map(d => `<button class="chip ${d.name === next ? 'on' : ''}" data-start="${esc(d.name)}">${esc(d.name)}</button>`).join('')}</div>
     </div>
+    ${cardioCard()}
     <div class="card">
       <h3>Poslední tréninky</h3>
       ${recent.length ? `<div class="list">${recent.map(w => `
         <button class="item opt" data-detail="${w.id}">
-          <span><b>${esc(w.day)}</b><br><span class="muted small">${czDateY(w.date)} · ${w.entries.reduce((a, e) => a + doneSets(e).length, 0)} sérií${w.rating ? ` · náročnost ${w.rating}/10` : ''}</span></span>
+          <span><b>${esc(w.day)}</b><br><span class="muted small">${czDateY(w.date)} · ${w.entries.reduce((a, e) => a + doneSets(e).length, 0)} sérií${w.rating ? ` · náročnost ${w.rating}/10` : ''}</span>${minOn(w.date) ? `<br><span class="tag-c">＋ 🏃 kardio ${minOn(w.date)} min</span>` : ''}</span>
           <span class="muted">›</span>
         </button>`).join('')}</div>` : `<div class="muted">Zatím žádný trénink. První začni tlačítkem nahoře 💪</div>`}
     </div>`;
