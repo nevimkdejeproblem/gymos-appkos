@@ -121,6 +121,7 @@ document.getElementById('tabs').addEventListener('click', ev => {
 });
 function render() {
   hideTip();
+  const v = $('#view'); v.onclick = v.onchange = v.oninput = null;
   ({ trenink: renderTrenink, progres: renderProgres, telo: renderTelo, nastaveni: renderNastaveni })[TAB]();
 }
 
@@ -143,7 +144,7 @@ function renderTrenink() {
   if (!PLAN.days.length) { v.innerHTML = `<div class="card">Plán se nepodařilo načíst. Zkontroluj soubor <b>plan.txt</b>.</div>`; return; }
   const next = nextDayName();
   const recent = [...S.workouts].sort(byDateDesc).slice(0, 8);
-  v.innerHTML = `
+  v.innerHTML = cardioCard() + `
     <div class="card">
       <div class="muted small">Další na řadě</div>
       <h2 style="margin:4px 0 12px">${esc(next)}</h2>
@@ -160,6 +161,7 @@ function renderTrenink() {
         </button>`).join('')}</div>` : `<div class="muted">Zatím žádný trénink. První začni tlačítkem nahoře 💪</div>`}
     </div>`;
   v.onclick = ev => {
+    if (cardioClick(ev)) return;
     const s = ev.target.closest('[data-start]'); if (s) return startWorkout(s.dataset.start);
     const d = ev.target.closest('[data-detail]'); if (d) return showDetail(d.dataset.detail);
   };
@@ -504,7 +506,10 @@ function renderProgres() {
         <select id="p-ex">${exList.map(e => `<option ${e === PROG_EX ? 'selected' : ''} value="${esc(e)}">${esc(e)}</option>`).join('')}</select>
         <div id="p-body" style="margin-top:12px"></div>` : `<div class="muted">Až zapíšeš první trénink, uvidíš tu graf váhy a osobní rekordy.</div>`}
     </div>
-    <div class="card"><h3>🏋️ Objem za týden</h3><div class="muted small" style="margin-bottom:8px">Součet váha × opakování ze všech sérií</div>${weeklyVolume()}</div>`;
+    <div class="card"><h3>🏋️ Objem za týden</h3><div class="muted small" style="margin-bottom:8px">Součet váha × opakování ze všech sérií</div>${weeklyVolume()}</div>
+    <div class="card"><h3>🏃 Kardio za týden</h3><div class="muted small" style="margin-bottom:8px">Minuty za týden · cíl ${cfg().goal * 7} min (${cfg().goal} min denně)</div>${weeklyCardio()}
+      ${S.cardio.length ? `<details><summary class="muted small" style="cursor:pointer;padding:8px 0">Historie kardia</summary><div class="list">${[...S.cardio].sort(byDateDesc).slice(0, 30).map(c => `<div class="item"><span><b>${esc(c.type)}</b> · ${czDateY(c.date)}<br><span class="muted small">${esc(cardioLine(c))}</span></span><button class="btn-sm btn-ghost" data-delc="${c.id}" aria-label="Smazat">✕</button></div>`).join('')}</div></details>` : ''}</div>`;
+  v.onclick = ev => cardioClick(ev);
   if (exList.length) {
     renderExProgress();
     $('#p-ex').onchange = ev => { PROG_EX = ev.target.value; PROG_RANGE = 'all'; renderExProgress(); };
@@ -532,6 +537,16 @@ function weeklyVolume() {
     bars.push({ label: `${a.getDate()}.${a.getMonth() + 1}.`, y: vol, tip: `Týden od ${a.getDate()}. ${a.getMonth() + 1}.: ${Math.round(vol).toLocaleString('cs-CZ')} kg · ${wsIn.length} tréninků` });
   }
   return barChart(bars);
+}
+function weeklyCardio() {
+  const start = weekStart(new Date()); start.setDate(start.getDate() - 7 * 11);
+  const bars = [];
+  for (let k = 0; k < 12; k++) {
+    const a = new Date(start); a.setDate(start.getDate() + 7 * k); const b = new Date(a); b.setDate(a.getDate() + 7);
+    const m = S.cardio.filter(c => { const d = parseDate(c.date); return d >= a && d < b; }).reduce((x, c) => x + c.min, 0);
+    bars.push({ label: `${a.getDate()}.${a.getMonth() + 1}.`, y: m, tip: `Týden od ${a.getDate()}. ${a.getMonth() + 1}.: ${m} min (${Math.floor(m / 60)} h ${m % 60} min)` });
+  }
+  return barChart(bars, { color: 'var(--accent-2)' });
 }
 function renderExProgress() {
   const box = $('#p-body'); if (!box) return;
@@ -568,7 +583,6 @@ function renderExProgress() {
    ========================================================= */
 const TM = 'Pás (do kopce)';
 const CARDIO_TYPES = [TM, 'Rychlá chůze', 'Eliptical', 'Kolo', 'Běh', 'Veslo', 'Jiné'];
-const BODY_FIELDS = [['weight', 'Váha (kg)'], ['waist', 'Pas (cm)'], ['chest', 'Hrudník (cm)'], ['arm', 'Paže (cm)'], ['thigh', 'Stehno (cm)']];
 function cardioLine(c) {
   const parts = [`${c.min} min`];
   if (c.incline != null) parts.push(`sklon ${fmt(c.incline)} %`);
@@ -576,69 +590,183 @@ function cardioLine(c) {
   if (c.km) parts.push(`${fmt(c.km)} km`);
   return parts.join(' · ');
 }
-function renderTelo() {
-  const v = $('#view'), C = cfg();
-  const t = todayStr(), wk0 = weekStart(new Date());
-  const minOn = d => S.cardio.filter(c => c.date === d).reduce((a, c) => a + c.min, 0);
-  const todayMin = minOn(t);
-  const pct = Math.min(100, Math.round(todayMin / C.goal * 100));
-  const week = [...Array(7)].map((_, i) => { const d = new Date(wk0); d.setDate(wk0.getDate() + i); const s = todayStr(d); return { s, min: minOn(s), future: s > t }; });
-  const weekMin = week.reduce((a, d) => a + d.min, 0);
-  const cardio = [...S.cardio].sort(byDateDesc).slice(0, 8);
-  const body = [...S.body].sort((a, b) => a.date.localeCompare(b.date));
-  const lastType = cardio[0] ? cardio[0].type : TM;
-  v.innerHTML = `
+const minOn = d => S.cardio.filter(c => c.date === d).reduce((a, c) => a + c.min, 0);
+function weekRow() {
+  const C = cfg(), t = todayStr(), wk0 = weekStart(new Date());
+  return `<div class="week">${[...Array(7)].map((_, i) => {
+    const d = new Date(wk0); d.setDate(wk0.getDate() + i); const s = todayStr(d), m = minOn(s);
+    return `<div class="wd ${m >= C.goal ? 'ok' : m ? 'part' : ''} ${s === t ? 'today' : ''}" style="${s > t ? 'opacity:.35' : ''}" data-tip="${czDateY(s)}: ${m} min">
+      <span>${['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'][i]}</span><b>${m >= C.goal ? '✅' : m ? m : '·'}</b></div>`;
+  }).join('')}</div>`;
+}
+let CARDIO_EDIT = false;
+function cardioCard() {
+  const C = cfg(), t = todayStr(), todayMin = minOn(t);
+  const todays = S.cardio.filter(c => c.date === t).sort(byDateDesc);
+  const list = todays.length ? `<div class="list" style="margin-top:10px">${todays.map(c => `<div class="item"><span><b>${esc(c.type)}</b><br><span class="muted small">${esc(cardioLine(c))}</span></span><button class="btn-sm btn-ghost" data-delc="${c.id}" aria-label="Smazat">✕</button></div>`).join('')}</div>` : '';
+  if (todayMin >= C.goal && !CARDIO_EDIT) return `
     <div class="card">
-      <h3>🏃 Kardio dnes</h3>
-      <div class="row between" style="margin-bottom:6px"><b style="font-size:22px">${todayMin} / ${C.goal} min</b><span class="muted">${pct >= 100 ? '✅ splněno' : `zbývá ${C.goal - todayMin} min`}</span></div>
-      <div class="bar"><div style="width:${pct}%"></div></div>
-      <div class="week">${week.map((d, i) => `<div class="wd ${d.min >= C.goal ? 'ok' : d.min ? 'part' : ''} ${d.s === t ? 'today' : ''}" style="${d.future ? 'opacity:.35' : ''}" data-tip="${czDateY(d.s)}: ${d.min} min">
-        <span>${['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'][i]}</span><b>${d.min >= C.goal ? '✅' : d.min ? d.min : '·'}</b></div>`).join('')}</div>
-      <div class="muted small" style="margin:6px 0 12px">Tento týden celkem <b style="color:var(--text)">${weekMin} min</b> (${Math.floor(weekMin / 60)} h ${weekMin % 60} min)</div>
-      <button class="btn btn-primary btn-big" data-act="quick">➕ Hodina na pásu<br><span style="font-size:14px;font-weight:400">${C.tmMin} min · sklon ${fmt(C.tmIncline)} % · ${fmt(C.tmSpeed)} km/h</span></button>
-      <details style="margin-top:12px"><summary style="cursor:pointer;padding:6px 0" class="muted">Zapsat jinak (jiný čas, aktivita, datum…)</summary>
-      <div class="grid2" style="margin-top:10px">
-        <div class="field"><label>Aktivita</label><select id="c-type">${CARDIO_TYPES.map(x => `<option ${x === lastType ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-        <div class="field"><label>Datum</label><input type="date" id="c-date" value="${t}"></div>
-        <div class="field"><label>Minuty</label><input id="c-min" inputmode="numeric" value="${C.tmMin}"></div>
-        <div class="field"><label>Km (nepovinné)</label><input id="c-km" inputmode="decimal" placeholder="dopočítá se"></div>
+      <div class="row between"><h3 style="margin:0">🏃 Pás dnes ✅</h3><b>${todayMin} / ${C.goal} min</b></div>
+      ${weekRow()}${list}
+      <button class="btn-sm btn-ghost" data-act="cardio-more" style="margin-top:8px">＋ Přidat další kardio</button>
+    </div>`;
+  return `
+    <div class="card">
+      <div class="row between"><h3 style="margin:0">🏃 Pás dnes</h3><span class="muted">${todayMin} / ${C.goal} min</span></div>
+      ${weekRow()}
+      <div class="grid3" style="margin-top:12px">
+        <div class="field"><label>Minuty</label><input id="c-min" inputmode="numeric" value="${Math.max(5, C.goal - todayMin === C.goal ? C.tmMin : C.goal - todayMin)}"></div>
         <div class="field"><label>Sklon (%)</label><input id="c-inc" inputmode="decimal" value="${fmt(C.tmIncline)}"></div>
         <div class="field"><label>Rychlost (km/h)</label><input id="c-spd" inputmode="decimal" value="${fmt(C.tmSpeed)}"></div>
       </div>
-      <button class="btn" data-act="cardio" style="width:100%">＋ Zapsat kardio</button></details>
-      ${cardio.length ? `<div class="list" style="margin-top:12px">${cardio.map(c => `<div class="item"><span><b>${esc(c.type)}</b> · ${esc(cardioLine(c))}<br><span class="muted small">${czDateY(c.date)}</span></span><button class="btn-sm btn-ghost" data-delc="${c.id}" aria-label="Smazat">✕</button></div>`).join('')}</div>` : ''}
+      <details><summary class="muted small" style="cursor:pointer;padding:4px 0 10px">Jiná aktivita nebo jiný den</summary>
+        <div class="grid2">
+          <div class="field"><label>Aktivita</label><select id="c-type">${CARDIO_TYPES.map(x => `<option>${x}</option>`).join('')}</select></div>
+          <div class="field"><label>Datum</label><input type="date" id="c-date" value="${t}"></div>
+          <div class="field"><label>Km (jinak se dopočítá)</label><input id="c-km" inputmode="decimal"></div>
+        </div>
+      </details>
+      <button class="btn btn-primary btn-big" data-act="cardio-save">✔ Potvrdit pás</button>
+      ${CARDIO_EDIT ? `<button class="btn-sm btn-ghost" data-act="cardio-cancel" style="margin-top:8px">Zpět</button>` : ''}
+      ${list}
+    </div>`;
+}
+function cardioClick(ev) {
+  const a = ev.target.closest('[data-act]'), act = a && a.dataset.act;
+  const dc = ev.target.closest('[data-delc]');
+  if (dc) { S.cardio = S.cardio.filter(c => c.id !== dc.dataset.delc); save(); render(); toast('Kardio smazáno'); return true; }
+  if (act === 'cardio-more') { CARDIO_EDIT = true; render(); return true; }
+  if (act === 'cardio-cancel') { CARDIO_EDIT = false; render(); return true; }
+  if (act === 'cardio-save') {
+    const min = num($('#c-min').value); if (!min) { toast('Zadej počet minut'); return true; }
+    const speed = num($('#c-spd').value); let km = num($('#c-km').value);
+    if (km == null && speed) km = Math.round(speed * min / 60 * 10) / 10;
+    S.cardio.push({ id: uid(), date: $('#c-date').value || todayStr(), ts: new Date().toISOString(), type: $('#c-type').value, min: Math.round(min), incline: num($('#c-inc').value), speed, km });
+    CARDIO_EDIT = false; save(); render(); toast('✅ Kardio zapsáno');
+    return true;
+  }
+  return false;
+}
+
+/* ---------- fotky (IndexedDB – jen v tomto telefonu) ---------- */
+const DB = { db: null };
+function idb() {
+  if (DB.db) return Promise.resolve(DB.db);
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('gymos', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' });
+    r.onsuccess = () => { DB.db = r.result; res(DB.db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+async function photoOp(mode, fn) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('photos', mode), st = tx.objectStore('photos'); let out;
+    const rq = fn(st); if (rq) rq.onsuccess = () => { out = rq.result; };
+    tx.oncomplete = () => res(out); tx.onerror = () => rej(tx.error);
+  });
+}
+const photosAll = () => photoOp('readonly', st => st.getAll()).then(a => (a || []).sort((x, y) => (y.date + y.ts).localeCompare(x.date + x.ts)));
+const photoPut = p => photoOp('readwrite', st => st.put(p));
+const photoDel = id => photoOp('readwrite', st => st.delete(id));
+const photosClear = () => photoOp('readwrite', st => st.clear());
+function compressImage(file, max = 1440, q = 0.82) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', q);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+const blobToDataURL = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+const dataURLToBlob = d => fetch(d).then(r => r.blob());
+let PHOTO_URLS = [];
+const photoURL = p => { const u = URL.createObjectURL(p.blob); PHOTO_URLS.push(u); return u; };
+let COMPARE = null; // null = vypnuto, jinak pole vybraných id
+
+/* =========================================================
+   TĚLO
+   ========================================================= */
+async function renderTelo() {
+  const v = $('#view');
+  PHOTO_URLS.forEach(u => URL.revokeObjectURL(u)); PHOTO_URLS = [];
+  const body = [...S.body].filter(b => b.weight).sort((a, b) => a.date.localeCompare(b.date));
+  const last = body[body.length - 1];
+  let photos = [];
+  try { photos = await photosAll(); } catch (e) { /* IndexedDB nedostupná */ }
+  if (TAB !== 'telo') return;
+  const pmap = Object.fromEntries(photos.map(p => [p.id, p]));
+  v.innerHTML = `
+    <div class="card">
+      <h3>⚖️ Váha</h3>
+      <div class="row" style="flex-wrap:nowrap">
+        <span class="unit grow" data-u="kg"><input id="b-weight" inputmode="decimal" placeholder="${last ? fmt(last.weight) : 'např. 80,5'}" style="font-size:20px"></span>
+        <button class="btn btn-primary" data-act="weight">Uložit</button>
+      </div>
+      <div class="muted small" style="margin-top:6px">${last ? `Naposledy ${fmt(last.weight)} kg (${czDateY(last.date)})` : 'Zatím žádné vážení.'}</div>
+      ${body.length ? `<div style="margin-top:10px">${lineChart(body.map(b => ({ label: czDate(b.date), y: b.weight, tip: `${czDateY(b.date)}: ${fmt(b.weight)} kg` })))}</div>
+        <details><summary class="muted small" style="cursor:pointer;padding:6px 0">Historie vážení</summary>
+        <div class="list">${[...body].reverse().map(b => `<div class="item"><span>${czDateY(b.date)} · <b>${fmt(b.weight)} kg</b></span><button class="btn-sm btn-ghost" data-delb="${b.id}" aria-label="Smazat">✕</button></div>`).join('')}</div></details>` : ''}
     </div>
     <div class="card">
-      <h3>⚖️ Tělo</h3>
-      ${body.filter(b => b.weight).length ? `<div class="muted small" style="margin-bottom:4px">Tělesná váha (kg)</div>${lineChart(body.filter(b => b.weight).map(b => ({ label: czDate(b.date), y: b.weight, tip: `${czDateY(b.date)}: ${fmt(b.weight)} kg` })))}` : ''}
-      <div class="grid2" style="margin-top:12px">
-        ${BODY_FIELDS.map(([k, l]) => `<div class="field"><label>${l}</label><input id="b-${k}" inputmode="decimal"></div>`).join('')}
-        <div class="field"><label>Datum</label><input type="date" id="b-date" value="${todayStr()}"></div>
+      <div class="row between"><h3 style="margin:0">📸 Fotky</h3>
+        ${photos.length > 1 ? `<button class="btn-sm ${COMPARE ? 'btn-primary' : ''}" data-act="compare">${COMPARE ? 'Zrušit porovnání' : '↔️ Porovnat'}</button>` : ''}</div>
+      ${COMPARE ? `<div class="hint" style="margin-top:10px">Klepni na 2 fotky, které chceš porovnat (${COMPARE.length}/2).</div>` : ''}
+      <div class="row" style="margin:12px 0;flex-wrap:nowrap">
+        <label class="btn btn-primary grow" style="text-align:center;margin:0;color:#fff;font-size:16px">📸 Přidat fotku<input type="file" id="ph-in" accept="image/*" multiple hidden></label>
+        <input type="date" id="ph-date" value="${todayStr()}" style="width:auto" aria-label="Datum fotky">
       </div>
-      <button class="btn btn-primary" data-act="body" style="width:100%">＋ Zapsat míry</button>
-      ${body.length ? `<table style="margin-top:12px"><tr><th>Datum</th>${BODY_FIELDS.map(([, l]) => `<th>${l.split(' ')[0]}</th>`).join('')}<th></th></tr>
-        ${[...body].reverse().slice(0, 10).map(b => `<tr><td>${czDate(b.date)}</td>${BODY_FIELDS.map(([k]) => `<td>${b[k] != null ? fmt(b[k]) : '–'}</td>`).join('')}<td><button class="btn-sm btn-ghost" data-delb="${b.id}" aria-label="Smazat">✕</button></td></tr>`).join('')}</table>` : ''}
+      <div class="muted small" style="margin-bottom:10px">Fotky zůstávají jen v tomhle telefonu – nikam se neposílají.</div>
+      ${photos.length ? `<div class="gallery">${photos.map(p => `
+        <button class="ph ${COMPARE && COMPARE.includes(p.id) ? 'sel' : ''}" data-ph="${p.id}"><img src="${photoURL(p)}" alt="Fotka ${czDateY(p.date)}" loading="lazy"><span>${czDateY(p.date)}</span></button>`).join('')}</div>`
+        : `<div class="muted">Zatím žádné fotky. Vyfoť se třeba jednou za měsíc ve stejném světle a pozici – nejlíp uvidíš změnu.</div>`}
     </div>`;
-  v.onclick = ev => {
+  v.onchange = async ev => {
+    if (ev.target.id !== 'ph-in' || !ev.target.files.length) return;
+    const date = $('#ph-date').value || todayStr(), files = [...ev.target.files];
+    toast('⏳ Ukládám fotky…');
+    try {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      for (const f of files) await photoPut({ id: uid(), date, ts: new Date().toISOString(), blob: await compressImage(f) });
+      toast(files.length > 1 ? `✅ Uloženo ${files.length} fotek` : '✅ Fotka uložena');
+    } catch (e) { toast('⚠️ Fotku se nepodařilo uložit'); }
+    renderTelo();
+  };
+  v.onclick = async ev => {
     const a = ev.target.closest('[data-act]');
-    const addCardio = (type, date, min, incline, speed, km) => {
-      if (km == null && speed) km = Math.round(speed * min / 60 * 10) / 10;
-      S.cardio.push({ id: uid(), date, ts: new Date().toISOString(), type, min: Math.round(min), incline, speed, km });
-      save(); renderTelo(); toast('✅ Kardio zapsáno');
-    };
-    if (a && a.dataset.act === 'quick') { const C = cfg(); addCardio(TM, todayStr(), C.tmMin, C.tmIncline, C.tmSpeed, null); }
-    if (a && a.dataset.act === 'cardio') {
-      const min = num($('#c-min').value); if (!min) return toast('Zadej počet minut');
-      addCardio($('#c-type').value, $('#c-date').value || todayStr(), min, num($('#c-inc').value), num($('#c-spd').value), num($('#c-km').value));
+    if (a && a.dataset.act === 'weight') {
+      const n = num($('#b-weight').value); if (!n) return toast('Zadej váhu');
+      const ex = S.body.find(b => b.date === todayStr() && b.weight); if (ex) ex.weight = n; else S.body.push({ id: uid(), date: todayStr(), weight: n }); save(); renderTelo(); toast('✅ Váha zapsána');
     }
-    if (a && a.dataset.act === 'body') {
-      const rec = { id: uid(), date: $('#b-date').value || todayStr() }; let any = false;
-      BODY_FIELDS.forEach(([k]) => { const n = num($('#b-' + k).value); if (n != null) { rec[k] = n; any = true; } });
-      if (!any) return toast('Vyplň aspoň jednu hodnotu');
-      S.body.push(rec); save(); renderTelo(); toast('✅ Míry zapsány');
-    }
-    const dc = ev.target.closest('[data-delc]'); if (dc) { S.cardio = S.cardio.filter(c => c.id !== dc.dataset.delc); save(); renderTelo(); }
+    if (a && a.dataset.act === 'compare') { COMPARE = COMPARE ? null : []; return renderTelo(); }
     const db = ev.target.closest('[data-delb]'); if (db) { S.body = S.body.filter(c => c.id !== db.dataset.delb); save(); renderTelo(); }
+    const ph = ev.target.closest('[data-ph]'); if (!ph) return;
+    const id = ph.dataset.ph;
+    if (COMPARE) {
+      COMPARE = COMPARE.includes(id) ? COMPARE.filter(x => x !== id) : [...COMPARE, id];
+      if (COMPARE.length < 2) return renderTelo();
+      const [p1, p2] = COMPARE.map(x => pmap[x]).sort((x, y) => x.date.localeCompare(y.date));
+      const days = Math.round((parseDate(p2.date) - parseDate(p1.date)) / 864e5);
+      COMPARE = null; renderTelo();
+      return openSheet(`<h3>Porovnání · ${days ? `${days} dní` : 'stejný den'}</h3>
+        <div class="cmp"><figure><img src="${photoURL(p1)}"><figcaption>${czDateY(p1.date)}</figcaption></figure>
+        <figure><img src="${photoURL(p2)}"><figcaption>${czDateY(p2.date)}</figcaption></figure></div>
+        <button class="btn btn-big btn-ghost" data-close style="margin-top:10px">Zavřít</button>`);
+    }
+    const p = pmap[id];
+    openSheet(`<h3>${czDateY(p.date)}</h3><img src="${photoURL(p)}" style="width:100%;border-radius:12px;display:block">
+      <div class="row" style="margin-top:12px"><button class="btn grow" data-close>Zavřít</button><button class="btn btn-danger" data-delph>🗑 Smazat</button></div>`,
+      async e2 => {
+        const d = e2.target.closest('[data-delph]'); if (!d) return;
+        if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = 'Opravdu smazat?'; return; }
+        await photoDel(id); closeSheet(); renderTelo(); toast('Fotka smazána');
+      });
   };
 }
 
@@ -651,7 +779,7 @@ function renderNastaveni() {
   v.innerHTML = `
     <div class="card">
       <h3>💾 Záloha dat</h3>
-      <p class="muted small" style="margin-top:0">Data jsou uložená jen v tomhle prohlížeči. Občas si stáhni zálohu – při výměně telefonu nebo smazání historie prohlížeče bys o ně jinak přišel. Zálohu můžeš nahrát i do PC a prohlížet si tam data.</p>
+      <p class="muted small" style="margin-top:0">Data i fotky jsou uložené jen v tomhle prohlížeči. Občas si stáhni zálohu – při výměně telefonu nebo smazání historie prohlížeče bys o ně jinak přišel. Zálohu můžeš nahrát i do PC a prohlížet si tam data.</p>
       <div class="muted small" style="margin-bottom:10px">Poslední záloha: <b style="color:var(--text)">${S.lastBackup ? `${czDateY(todayStr(new Date(S.lastBackup)))}${daysAgo > 14 ? ' ⚠️ (už je to dlouho)' : ''}` : 'ještě nikdy'}</b></div>
       <div class="row">
         <button class="btn btn-primary grow" data-act="export">⬇️ Stáhnout zálohu</button>
@@ -666,7 +794,7 @@ function renderNastaveni() {
         <div class="field"><label>Pás – sklon (%)</label><input data-cfg="tmIncline" inputmode="decimal" value="${fmt(cfg().tmIncline)}"></div>
         <div class="field"><label>Pás – rychlost (km/h)</label><input data-cfg="tmSpeed" inputmode="decimal" value="${fmt(cfg().tmSpeed)}"></div>
       </div>
-      <div class="muted small">Tyhle hodnoty se použijí u tlačítka „➕ Hodina na pásu“.</div>
+      <div class="muted small">Tyhle hodnoty se předvyplní v kartě „🏃 Pás dnes“ v Tréninku.</div>
     </div>
     <div class="card">
       <h3>⭐ Výchozí cviky</h3>
@@ -679,7 +807,7 @@ function renderNastaveni() {
     </div>
     <div class="card">
       <h3>ℹ️ O appce</h3>
-      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 1 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} měření</p>
+      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 2 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
       <button class="btn btn-danger btn-sm" data-act="wipe">Smazat všechna data</button>
     </div>`;
   v.onchange = ev => {
@@ -691,17 +819,20 @@ function renderNastaveni() {
   v.onclick = ev => {
     const a = ev.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'export') exportBackup();
-    if (a.dataset.act === 'wipe') openSheet(`<h3>Smazat všechna data?</h3><p class="muted">Smaže všechny tréninky, kardio i míry v tomhle prohlížeči. Nejdřív si stáhni zálohu!</p>
+    if (a.dataset.act === 'wipe') openSheet(`<h3>Smazat všechna data?</h3><p class="muted">Smaže všechny tréninky, kardio, vážení i fotky v tomhle prohlížeči. Nejdřív si stáhni zálohu!</p>
       <button class="btn btn-big btn-danger" data-yes>Ano, smazat vše</button><button class="btn btn-big btn-ghost" data-close style="margin-top:8px">Zpět</button>`,
-      e2 => { if (e2.target.closest('[data-yes]')) { S = blank(); save(); closeSheet(); render(); toast('Data smazána'); } });
+      e2 => { if (e2.target.closest('[data-yes]')) { S = blank(); save(); photosClear().catch(() => {}); closeSheet(); render(); toast('Data smazána'); } });
   };
 }
-function exportBackup() {
+async function exportBackup() {
+  toast('⏳ Připravuju zálohu…');
   S.lastBackup = new Date().toISOString(); save();
-  const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+  let photos = [];
+  try { photos = await Promise.all((await photosAll()).map(async p => ({ id: p.id, date: p.date, ts: p.ts, data: await blobToDataURL(p.blob) }))); } catch (e) { /* bez fotek */ }
+  const blob = new Blob([JSON.stringify(Object.assign({}, S, { photos }))], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `gymos-zaloha-${todayStr()}.json`;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  renderNastaveni(); toast('⬇️ Záloha stažena');
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  renderNastaveni(); toast(`⬇️ Záloha stažena (${(blob.size / 1048576).toFixed(1).replace('.', ',')} MB${photos.length ? `, ${photos.length} fotek` : ''})`);
 }
 function importBackup(file) {
   const r = new FileReader();
@@ -709,9 +840,16 @@ function importBackup(file) {
     try {
       const d = JSON.parse(r.result);
       if (!d || d.v !== 1 || !Array.isArray(d.workouts)) throw new Error();
-      openSheet(`<h3>Nahrát zálohu?</h3><p class="muted">Záloha obsahuje ${d.workouts.length} tréninků, ${(d.cardio || []).length} kardio a ${(d.body || []).length} měření. Současná data v tomhle prohlížeči se <b>nahradí</b>.</p>
+      const ph = Array.isArray(d.photos) ? d.photos : [];
+      openSheet(`<h3>Nahrát zálohu?</h3><p class="muted">Záloha obsahuje ${d.workouts.length} tréninků, ${(d.cardio || []).length} kardio, ${(d.body || []).length} vážení a ${ph.length} fotek. Současná data v tomhle prohlížeči se <b>nahradí</b>.</p>
         <button class="btn btn-big btn-primary" data-yes>Ano, nahrát</button><button class="btn btn-big btn-ghost" data-close style="margin-top:8px">Zpět</button>`,
-        ev => { if (ev.target.closest('[data-yes]')) { S = Object.assign(blank(), d); save(); closeSheet(); render(); toast('✅ Záloha nahrána'); } });
+        async ev => {
+          if (!ev.target.closest('[data-yes]')) return;
+          const { photos, ...rest } = d;
+          S = Object.assign(blank(), rest); save();
+          try { await photosClear(); for (const p of ph) await photoPut({ id: p.id, date: p.date, ts: p.ts, blob: await dataURLToBlob(p.data) }); } catch (e) { toast('⚠️ Fotky se nepodařilo nahrát'); }
+          closeSheet(); render(); toast('✅ Záloha nahrána');
+        });
     } catch (e) { toast('⚠️ Tohle není platná záloha Gymos'); }
   };
   r.readAsText(file);
