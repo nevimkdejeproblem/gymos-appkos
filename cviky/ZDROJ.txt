@@ -1,0 +1,2 @@
+Fotky cviků pocházejí z databáze free-exercise-db (https://github.com/yuhonas/free-exercise-db),
+která je uvolněná jako volné dílo (licence Unlicense).

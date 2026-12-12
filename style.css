@@ -172,3 +172,9 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .timer.done .timer-bar div { background: var(--good); }
 body.has-timer { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
 .tag-c { display: inline-block; margin-top: 4px; font-size: 13px; color: #f3a57c; background: rgba(231,102,36,.15); padding: 2px 8px; border-radius: 999px; }
+
+.mm-wrap { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: center; margin-top: 12px; }
+.mmap { width: 100%; height: auto; display: block; }
+.mmap text { fill: var(--muted); font-size: 8px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.tips { margin: 0; padding-left: 20px; } .tips li { margin-bottom: 6px; }

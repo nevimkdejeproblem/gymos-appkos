@@ -1,0 +1,1170 @@
+{
+"barbell bench press": {
+"db": "Barbell Bench Press - Medium Grip",
+"sim": false,
+"img": [
+"cviky/barbell-bench-press-medium-grip-0.jpg",
+"cviky/barbell-bench-press-medium-grip-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps"
+],
+"tips": [
+"Lopatky stáhni k sobě a dolů, drž je tak celou sérii.",
+"Chodidla pevně na zemi, mírný oblouk v bedrech.",
+"Spouštěj pod kontrolou na spodní část hrudníku, lokty asi 45° od těla."
+]
+},
+"dumbbell bench press": {
+"db": "Dumbbell Bench Press",
+"sim": false,
+"img": [
+"cviky/dumbbell-bench-press-0.jpg",
+"cviky/dumbbell-bench-press-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps"
+],
+"tips": [
+"Jednoručky spouštěj do strany hrudníku, ucítíš protažení.",
+"Lopatky stažené, chodidla na zemi.",
+"Nahoře jednoručky k sobě jen přibliž, neťukej je o sebe."
+]
+},
+"weighted pushup": {
+"db": "Pushups",
+"sim": true,
+"img": [
+"cviky/pushups-0.jpg",
+"cviky/pushups-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps",
+"abs"
+],
+"tips": [
+"Kotouč na záda (nebo vesta), tělo rovné jako prkno.",
+"Ruce o něco šíř než ramena, lokty asi 45° od těla.",
+"Hrudník až ke zemi, nahoře propni lokty."
+]
+},
+"barbell incline bench press": {
+"db": "Barbell Incline Bench Press - Medium Grip",
+"sim": false,
+"img": [
+"cviky/barbell-incline-bench-press-medium-grip-0.jpg",
+"cviky/barbell-incline-bench-press-medium-grip-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps"
+],
+"tips": [
+"Lavice 30–45°, víc už přebírají ramena.",
+"Osu spouštěj na horní část hrudníku pod klíční kosti.",
+"Lopatky stažené, zadek na lavici."
+]
+},
+"dumbbell incline bench press": {
+"db": "Incline Dumbbell Press",
+"sim": false,
+"img": [
+"cviky/incline-dumbbell-press-0.jpg",
+"cviky/incline-dumbbell-press-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps"
+],
+"tips": [
+"Lavice 30–45°, jednoručky nad horní částí hrudníku.",
+"Dole hluboké protažení, lokty mírně pod úrovní lavice.",
+"Lopatky stažené, tlač nahoru a mírně k sobě."
+]
+},
+"weighted decline pushup": {
+"db": "Decline Push-Up",
+"sim": true,
+"img": [
+"cviky/decline-push-up-0.jpg",
+"cviky/decline-push-up-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt",
+"triceps",
+"abs"
+],
+"tips": [
+"Nohy na lavici nebo boxu, kotouč na záda.",
+"Tělo rovné, neprohýbej se v bedrech.",
+"Zaměřuje víc horní část hrudníku a ramena."
+]
+},
+"dumbbell flies": {
+"db": "Dumbbell Flyes",
+"sim": false,
+"img": [
+"cviky/dumbbell-flyes-0.jpg",
+"cviky/dumbbell-flyes-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt"
+],
+"tips": [
+"Lokty lehce pokrčené a ten úhel celou dobu drž.",
+"Spouštěj do strany, dokud cítíš protažení hrudníku.",
+"Nahoru veď ruce obloukem jako při objímání sudu."
+]
+},
+"cable flies": {
+"db": "Cable Crossover",
+"sim": false,
+"img": [
+"cviky/cable-crossover-0.jpg",
+"cviky/cable-crossover-1.jpg"
+],
+"p": [
+"chest"
+],
+"s": [
+"fdelt"
+],
+"tips": [
+"Malý krok vpřed, mírný předklon, lokty lehce pokrčené.",
+"Ruce veď obloukem k sobě před hrudník.",
+"Vracej pomalu, nech hrudník protáhnout."
+]
+},
+"pull up": {
+"db": "Pullups",
+"sim": false,
+"img": [
+"cviky/pullups-0.jpg",
+"cviky/pullups-1.jpg"
+],
+"p": [
+"lats"
+],
+"s": [
+"biceps",
+"midback",
+"forearms"
+],
+"tips": [
+"Nadhmat o něco šíř než ramena.",
+"Začni stažením lopatek dolů, pak táhni lokty k bokům.",
+"Bradu nad hrazdu, dolů až do natažených rukou, bez houpání."
+]
+},
+"chin up": {
+"db": "Chin-Up",
+"sim": false,
+"img": [
+"cviky/chin-up-0.jpg",
+"cviky/chin-up-1.jpg"
+],
+"p": [
+"lats",
+"biceps"
+],
+"s": [
+"midback",
+"forearms"
+],
+"tips": [
+"Podhmat zhruba na šířku ramen.",
+"Hrudník k hrazdě, lokty táhni dolů podél těla.",
+"Dole úplně natáhni ruce, nahoru bez švihu."
+]
+},
+"lat pulldown machine": {
+"db": "Wide-Grip Lat Pulldown",
+"sim": false,
+"img": [
+"cviky/wide-grip-lat-pulldown-0.jpg",
+"cviky/wide-grip-lat-pulldown-1.jpg"
+],
+"p": [
+"lats"
+],
+"s": [
+"biceps",
+"midback",
+"rdelt"
+],
+"tips": [
+"Stehna pevně pod opěrkou, mírný záklon.",
+"Tyč táhni k horní části hrudníku, lokty dolů a dozadu.",
+"Nahoru pomalu, nech lopatky vyjet a záda protáhnout."
+]
+},
+"straight arm pulldown": {
+"db": "Straight-Arm Pulldown",
+"sim": false,
+"img": [
+"cviky/straight-arm-pulldown-0.jpg",
+"cviky/straight-arm-pulldown-1.jpg"
+],
+"p": [
+"lats"
+],
+"s": [
+"triceps",
+"abs"
+],
+"tips": [
+"Ruce skoro natažené, mírný předklon.",
+"Tyč veď obloukem až ke stehnům, tlač lokty dolů.",
+"Cítit to máš v širokém zádovém svalu, ne v tricepsu."
+]
+},
+"pullover": {
+"db": "Straight-Arm Dumbbell Pullover",
+"sim": false,
+"img": [
+"cviky/straight-arm-dumbbell-pullover-0.jpg",
+"cviky/straight-arm-dumbbell-pullover-1.jpg"
+],
+"p": [
+"lats",
+"chest"
+],
+"s": [
+"triceps"
+],
+"tips": [
+"Jednoručku drž oběma rukama nad hrudníkem, lokty lehce pokrčené.",
+"Spouštěj za hlavu, dokud cítíš protažení zad a hrudníku.",
+"Vracej pomalu, žádný švih."
+]
+},
+"barbell row": {
+"db": "Bent Over Barbell Row",
+"sim": false,
+"img": [
+"cviky/bent-over-barbell-row-0.jpg",
+"cviky/bent-over-barbell-row-1.jpg"
+],
+"p": [
+"midback",
+"lats"
+],
+"s": [
+"biceps",
+"rdelt",
+"lowerback"
+],
+"tips": [
+"Předklon asi 45°, záda rovná, kolena lehce pokrčená.",
+"Osu táhni k pupku, lokty podél těla.",
+"Nahoře stáhni lopatky, dolů pod kontrolou."
+]
+},
+"dumbbell row": {
+"db": "Bent Over Two-Dumbbell Row",
+"sim": false,
+"img": [
+"cviky/bent-over-two-dumbbell-row-0.jpg",
+"cviky/bent-over-two-dumbbell-row-1.jpg"
+],
+"p": [
+"midback",
+"lats"
+],
+"s": [
+"biceps",
+"rdelt",
+"lowerback"
+],
+"tips": [
+"Předklon, rovná záda, jednoručky pod rameny.",
+"Táhni lokty dozadu k bokům.",
+"Nahoře krátce stáhni lopatky."
+]
+},
+"meadows row": {
+"db": "Bent Over One-Arm Long Bar Row",
+"sim": true,
+"img": [
+"cviky/bent-over-one-arm-long-bar-row-0.jpg",
+"cviky/bent-over-one-arm-long-bar-row-1.jpg"
+],
+"p": [
+"midback",
+"lats"
+],
+"s": [
+"biceps",
+"rdelt",
+"traps",
+"forearms"
+],
+"tips": [
+"Konec osy v rohu nebo v landmine, stoupni si bokem k ní.",
+"Úchop za konec osy, předklon a rovná záda.",
+"Táhni loket vysoko dozadu, dole se nech protáhnout."
+]
+},
+"seated cable row": {
+"db": "Seated Cable Rows",
+"sim": false,
+"img": [
+"cviky/seated-cable-rows-0.jpg",
+"cviky/seated-cable-rows-1.jpg"
+],
+"p": [
+"midback",
+"lats"
+],
+"s": [
+"biceps",
+"rdelt"
+],
+"tips": [
+"Sedni vzpřímeně, kolena lehce pokrčená.",
+"Úchop táhni k břichu, lokty podél těla, hrudník ven.",
+"Dopředu jen ruce, nehoupej celým trupem."
+]
+},
+"one arm dumbbell row": {
+"db": "One-Arm Dumbbell Row",
+"sim": false,
+"img": [
+"cviky/one-arm-dumbbell-row-0.jpg",
+"cviky/one-arm-dumbbell-row-1.jpg"
+],
+"p": [
+"lats",
+"midback"
+],
+"s": [
+"biceps",
+"rdelt"
+],
+"tips": [
+"Ruka a koleno na lavici, záda rovná.",
+"Jednoručku táhni k boku (ke kapse), ne k rameni.",
+"Dole nech rameno protáhnout dopředu."
+]
+},
+"back squat": {
+"db": "Barbell Squat",
+"sim": false,
+"img": [
+"cviky/barbell-squat-0.jpg",
+"cviky/barbell-squat-1.jpg"
+],
+"p": [
+"quads",
+"glutes"
+],
+"s": [
+"hamstrings",
+"adductors",
+"lowerback",
+"abs"
+],
+"tips": [
+"Osa na horní části trapézů, chodidla na šířku ramen.",
+"Nadechni se, zpevni břicho a jdi dolů aspoň do vodorovné polohy stehen.",
+"Kolena míří ve směru špiček, záda rovná."
+]
+},
+"front squat": {
+"db": "Front Barbell Squat",
+"sim": false,
+"img": [
+"cviky/front-barbell-squat-0.jpg",
+"cviky/front-barbell-squat-1.jpg"
+],
+"p": [
+"quads"
+],
+"s": [
+"glutes",
+"abs",
+"adductors"
+],
+"tips": [
+"Osa na předních deltech, lokty vysoko.",
+"Trup co nejvíc vzpřímený.",
+"Jdi hluboko, kolena ve směru špiček."
+]
+},
+"leg press": {
+"db": "Leg Press",
+"sim": false,
+"img": [
+"cviky/leg-press-0.jpg",
+"cviky/leg-press-1.jpg"
+],
+"p": [
+"quads",
+"glutes"
+],
+"s": [
+"hamstrings",
+"adductors"
+],
+"tips": [
+"Chodidla na šířku ramen uprostřed plotny.",
+"Spouštěj, dokud se zadek nezvedá z opěrky.",
+"Nahoře kolena úplně nezamykej."
+]
+},
+"hack squat": {
+"db": "Hack Squat",
+"sim": false,
+"img": [
+"cviky/hack-squat-0.jpg",
+"cviky/hack-squat-1.jpg"
+],
+"p": [
+"quads"
+],
+"s": [
+"glutes",
+"adductors"
+],
+"tips": [
+"Záda celou dobu na opěrce.",
+"Jdi hluboko pod kontrolou.",
+"Níž postavená chodidla = víc stehna."
+]
+},
+"leg extensions": {
+"db": "Leg Extensions",
+"sim": false,
+"img": [
+"cviky/leg-extensions-0.jpg",
+"cviky/leg-extensions-1.jpg"
+],
+"p": [
+"quads"
+],
+"s": [],
+"tips": [
+"Osa stroje v úrovni kolen.",
+"Nahoře na chvilku zpevni stehna.",
+"Dolů pomalu, nepouštěj závaží."
+]
+},
+"romanian deadlift": {
+"db": "Romanian Deadlift",
+"sim": false,
+"img": [
+"cviky/romanian-deadlift-0.jpg",
+"cviky/romanian-deadlift-1.jpg"
+],
+"p": [
+"hamstrings",
+"glutes"
+],
+"s": [
+"lowerback",
+"forearms"
+],
+"tips": [
+"Kolena lehce pokrčená a ten úhel drž.",
+"Zadek posílej dozadu, osa jede těsně po stehnech.",
+"Dolů, dokud cítíš protažení zadních stehen, záda rovná."
+]
+},
+"stiff leg deadlift": {
+"db": "Stiff-Legged Barbell Deadlift",
+"sim": false,
+"img": [
+"cviky/stiff-legged-barbell-deadlift-0.jpg",
+"cviky/stiff-legged-barbell-deadlift-1.jpg"
+],
+"p": [
+"hamstrings"
+],
+"s": [
+"glutes",
+"lowerback"
+],
+"tips": [
+"Nohy skoro propnuté.",
+"Předkloň se s rovnými zády, osa blízko nohou.",
+"Dolů jen tak daleko, kam dovolí ohebnost."
+]
+},
+"good mornings": {
+"db": "Good Morning",
+"sim": false,
+"img": [
+"cviky/good-morning-0.jpg",
+"cviky/good-morning-1.jpg"
+],
+"p": [
+"hamstrings"
+],
+"s": [
+"glutes",
+"lowerback"
+],
+"tips": [
+"Osa na trapézech jako při dřepu, kolena lehce pokrčená.",
+"Předklon v kyčlích, zadek dozadu, záda rovná.",
+"Začni s lehkou vahou."
+]
+},
+"lunges": {
+"db": "Dumbbell Lunges",
+"sim": false,
+"img": [
+"cviky/dumbbell-lunges-0.jpg",
+"cviky/dumbbell-lunges-1.jpg"
+],
+"p": [
+"quads",
+"glutes"
+],
+"s": [
+"hamstrings",
+"adductors",
+"calves"
+],
+"tips": [
+"Dlouhý krok, zadní koleno skoro k zemi.",
+"Přední koleno ve směru špičky, trup vzpřímený.",
+"Odraz se přes patu přední nohy."
+]
+},
+"glute kickbacks": {
+"db": "Glute Kickback",
+"sim": false,
+"img": [
+"cviky/glute-kickback-0.jpg",
+"cviky/glute-kickback-1.jpg"
+],
+"p": [
+"glutes"
+],
+"s": [
+"hamstrings"
+],
+"tips": [
+"Na kladce nebo na všech čtyřech, záda rovná.",
+"Nohu tlač dozadu a nahoru patou.",
+"Nahoře zpevni hýždě, neprohýbej bedra."
+]
+},
+"hamstring curls": {
+"db": "Lying Leg Curls",
+"sim": false,
+"img": [
+"cviky/lying-leg-curls-0.jpg",
+"cviky/lying-leg-curls-1.jpg"
+],
+"p": [
+"hamstrings"
+],
+"s": [
+"calves"
+],
+"tips": [
+"Kolena těsně za hranou sedáku.",
+"Paty přitáhni co nejblíž k zadku.",
+"Dolů pomalu, boky drž na sedáku."
+]
+},
+"nordic hamstring curls": {
+"db": "Natural Glute Ham Raise",
+"sim": false,
+"img": [
+"cviky/natural-glute-ham-raise-0.jpg",
+"cviky/natural-glute-ham-raise-1.jpg"
+],
+"p": [
+"hamstrings"
+],
+"s": [
+"glutes",
+"calves"
+],
+"tips": [
+"Paty zaklesnuté, kolena na podložce.",
+"Pomalu se spouštěj dopředu s rovným tělem.",
+"Ze začátku si pomáhej rukama při návratu."
+]
+},
+"calf raise machine": {
+"db": "Standing Calf Raises",
+"sim": false,
+"img": [
+"cviky/standing-calf-raises-0.jpg",
+"cviky/standing-calf-raises-1.jpg"
+],
+"p": [
+"calves"
+],
+"s": [],
+"tips": [
+"Špičky na hraně, paty co nejníž.",
+"Vyjdi úplně nahoru a na chvilku zastav.",
+"Pomalu dolů, nepérovat."
+]
+},
+"standing calf raise (plate/stairs)": {
+"db": "Calf Raise On A Dumbbell",
+"sim": true,
+"img": [
+"cviky/calf-raise-on-a-dumbbell-0.jpg",
+"cviky/calf-raise-on-a-dumbbell-1.jpg"
+],
+"p": [
+"calves"
+],
+"s": [],
+"tips": [
+"Špičky na kotouči nebo schodu, paty dolů do protažení.",
+"Vyjdi úplně nahoru na špičky.",
+"Pro těžší verzi drž jednoručku nebo dělej jednu nohu."
+]
+},
+"barbell hip thrust": {
+"db": "Barbell Hip Thrust",
+"sim": false,
+"img": [
+"cviky/barbell-hip-thrust-0.jpg",
+"cviky/barbell-hip-thrust-1.jpg"
+],
+"p": [
+"glutes"
+],
+"s": [
+"hamstrings",
+"quads"
+],
+"tips": [
+"Lopatky na lavici, osa přes boky (s podložkou).",
+"Tlač přes paty, nahoře tělo rovně od ramen ke kolenům.",
+"Bradu drž u hrudi, nahoře zpevni hýždě."
+]
+},
+"hip thrust machine": {
+"db": "Barbell Hip Thrust",
+"sim": true,
+"img": [
+"cviky/barbell-hip-thrust-0.jpg",
+"cviky/barbell-hip-thrust-1.jpg"
+],
+"p": [
+"glutes"
+],
+"s": [
+"hamstrings"
+],
+"tips": [
+"Záda na opěrce, pás přes boky.",
+"Tlač přes paty až do propnutí kyčlí.",
+"Nahoře zpevni hýždě, neprohýbej bedra."
+]
+},
+"overhead press (barbell)": {
+"db": "Standing Military Press",
+"sim": false,
+"img": [
+"cviky/standing-military-press-0.jpg",
+"cviky/standing-military-press-1.jpg"
+],
+"p": [
+"fdelt",
+"sdelt"
+],
+"s": [
+"triceps",
+"traps",
+"abs"
+],
+"tips": [
+"Úchop o něco šíř než ramena, zpevni břicho a hýždě.",
+"Osu tlač kolmo nahoru, hlavu uhni dozadu a pak zpět.",
+"Nahoře propni ruce, osa nad středem chodidla."
+]
+},
+"overhead press (dumbbells)": {
+"db": "Dumbbell Shoulder Press",
+"sim": false,
+"img": [
+"cviky/dumbbell-shoulder-press-0.jpg",
+"cviky/dumbbell-shoulder-press-1.jpg"
+],
+"p": [
+"fdelt",
+"sdelt"
+],
+"s": [
+"triceps",
+"traps"
+],
+"tips": [
+"Jednoručky v úrovni uší, lokty mírně před tělem.",
+"Tlač nahoru a lehce k sobě.",
+"Neprohýbej se v bedrech."
+]
+},
+"seated overhead press": {
+"db": "Seated Barbell Military Press",
+"sim": false,
+"img": [
+"cviky/seated-barbell-military-press-0.jpg",
+"cviky/seated-barbell-military-press-1.jpg"
+],
+"p": [
+"fdelt",
+"sdelt"
+],
+"s": [
+"triceps",
+"traps"
+],
+"tips": [
+"Opěrka skoro kolmo, záda na opěrce.",
+"Tlač nahoru, dolů zhruba po bradu.",
+"Lokty mírně před tělem, ne úplně do stran."
+]
+},
+"barbell strict curl": {
+"db": "Barbell Curl",
+"sim": false,
+"img": [
+"cviky/barbell-curl-0.jpg",
+"cviky/barbell-curl-1.jpg"
+],
+"p": [
+"biceps"
+],
+"s": [
+"forearms"
+],
+"tips": [
+"Lokty přilepené k bokům, bez houpání.",
+"Nahoru až ke stažení bicepsu.",
+"Dolů pomalu do natažených rukou."
+]
+},
+"ez-bar curl": {
+"db": "EZ-Bar Curl",
+"sim": false,
+"img": [
+"cviky/ez-bar-curl-0.jpg",
+"cviky/ez-bar-curl-1.jpg"
+],
+"p": [
+"biceps"
+],
+"s": [
+"forearms"
+],
+"tips": [
+"EZ osa šetří zápěstí.",
+"Lokty u těla, trup v klidu.",
+"Celý rozsah: dole natáhnout, nahoře stáhnout."
+]
+},
+"dumbbell curl": {
+"db": "Dumbbell Bicep Curl",
+"sim": false,
+"img": [
+"cviky/dumbbell-bicep-curl-0.jpg",
+"cviky/dumbbell-bicep-curl-1.jpg"
+],
+"p": [
+"biceps"
+],
+"s": [
+"forearms"
+],
+"tips": [
+"Lokty u těla, dlaně nahoru.",
+"Při zvedání otoč malíček lehce nahoru (supinace).",
+"Dolů pomalu, bez švihu."
+]
+},
+"concentration curl": {
+"db": "Concentration Curls",
+"sim": false,
+"img": [
+"cviky/concentration-curls-0.jpg",
+"cviky/concentration-curls-1.jpg"
+],
+"p": [
+"biceps"
+],
+"s": [],
+"tips": [
+"Sedni, loket opři o vnitřní stranu stehna.",
+"Zvedej pomalu a nahoře stáhni biceps.",
+"Úplně natáhni dole."
+]
+},
+"preacher curl": {
+"db": "Preacher Curl",
+"sim": false,
+"img": [
+"cviky/preacher-curl-0.jpg",
+"cviky/preacher-curl-1.jpg"
+],
+"p": [
+"biceps"
+],
+"s": [],
+"tips": [
+"Podpaží těsně na hraně opěrky.",
+"Dole nepropínej loket úplně švihem, jdi pomalu.",
+"Nahoře stáhni biceps."
+]
+},
+"hammer curl": {
+"db": "Hammer Curls",
+"sim": false,
+"img": [
+"cviky/hammer-curls-0.jpg",
+"cviky/hammer-curls-1.jpg"
+],
+"p": [
+"biceps",
+"forearms"
+],
+"s": [],
+"tips": [
+"Neutrální úchop, palce nahoru.",
+"Lokty u těla, střídavě nebo obě najednou.",
+"Posiluje brachialis a předloktí."
+]
+},
+"reverse curl (overhand grip)": {
+"db": "Reverse Barbell Curl",
+"sim": false,
+"img": [
+"cviky/reverse-barbell-curl-0.jpg",
+"cviky/reverse-barbell-curl-1.jpg"
+],
+"p": [
+"forearms",
+"biceps"
+],
+"s": [],
+"tips": [
+"Nadhmat na šířku ramen.",
+"Lokty u těla, zápěstí rovně.",
+"Lehčí váha než u běžného bicepsového zdvihu."
+]
+},
+"triceps pushdown": {
+"db": "Triceps Pushdown",
+"sim": false,
+"img": [
+"cviky/triceps-pushdown-0.jpg",
+"cviky/triceps-pushdown-1.jpg"
+],
+"p": [
+"triceps"
+],
+"s": [],
+"tips": [
+"Lokty přilepené k bokům, nehýbou se.",
+"Tlač dolů až do propnutí, nahoře jen do 90°.",
+"Trup mírně v předklonu, bez houpání."
+]
+},
+"pushups": {
+"db": "Pushups",
+"sim": false,
+"img": [
+"cviky/pushups-0.jpg",
+"cviky/pushups-1.jpg"
+],
+"p": [
+"chest",
+"triceps"
+],
+"s": [
+"fdelt",
+"abs"
+],
+"tips": [
+"Tělo rovné jako prkno.",
+"Užší postavení rukou víc zapojí triceps.",
+"Hrudník k zemi, nahoře propni lokty."
+]
+},
+"dips": {
+"db": "Dips - Triceps Version",
+"sim": false,
+"img": [
+"cviky/dips-triceps-version-0.jpg",
+"cviky/dips-triceps-version-1.jpg"
+],
+"p": [
+"triceps",
+"chest"
+],
+"s": [
+"fdelt"
+],
+"tips": [
+"Trup víc vzpřímený = víc triceps.",
+"Dolů zhruba do 90° v loktech.",
+"Nahoře propni ruce, nehoupej se."
+]
+},
+"skull crusher": {
+"db": "EZ-Bar Skullcrusher",
+"sim": false,
+"img": [
+"cviky/ez-bar-skullcrusher-0.jpg",
+"cviky/ez-bar-skullcrusher-1.jpg"
+],
+"p": [
+"triceps"
+],
+"s": [],
+"tips": [
+"Vleže na lavici, osa nad čelem, lokty míří ke stropu.",
+"Pohyb jen v loktech, nadloktí v klidu.",
+"Dolů pomalu za hlavu nebo k čelu."
+]
+},
+"overhead triceps extension (cable)": {
+"db": "Cable Rope Overhead Triceps Extension",
+"sim": false,
+"img": [
+"cviky/cable-rope-overhead-triceps-extension-0.jpg",
+"cviky/cable-rope-overhead-triceps-extension-1.jpg"
+],
+"p": [
+"triceps"
+],
+"s": [],
+"tips": [
+"Zády ke kladce, lano za hlavou.",
+"Lokty u hlavy, tlač dopředu a nahoru.",
+"Dlouhá hlava tricepsu se pěkně protáhne."
+]
+},
+"overhead triceps extension (dumbbell)": {
+"db": "Standing Dumbbell Triceps Extension",
+"sim": false,
+"img": [
+"cviky/standing-dumbbell-triceps-extension-0.jpg",
+"cviky/standing-dumbbell-triceps-extension-1.jpg"
+],
+"p": [
+"triceps"
+],
+"s": [],
+"tips": [
+"Jednoručku drž oběma rukama nad hlavou.",
+"Spouštěj za hlavu, lokty míří nahoru.",
+"Nepovoluj lokty do stran."
+]
+},
+"dumbbell lateral raise": {
+"db": "Side Lateral Raise",
+"sim": false,
+"img": [
+"cviky/side-lateral-raise-0.jpg",
+"cviky/side-lateral-raise-1.jpg"
+],
+"p": [
+"sdelt"
+],
+"s": [
+"traps"
+],
+"tips": [
+"Lokty lehce pokrčené, zvedej do stran.",
+"Jen do výšky ramen, malíček lehce nahoru.",
+"Bez švihu, dolů pomalu."
+]
+},
+"cable lateral raise": {
+"db": "Cable Seated Lateral Raise",
+"sim": true,
+"img": [
+"cviky/cable-seated-lateral-raise-0.jpg",
+"cviky/cable-seated-lateral-raise-1.jpg"
+],
+"p": [
+"sdelt"
+],
+"s": [
+"traps"
+],
+"tips": [
+"Kladka dole, táhni rukou přes tělo do strany.",
+"Do výšky ramen, loket vede pohyb.",
+"Kladka drží napětí po celou dobu."
+]
+},
+"rear delt fly": {
+"db": "Seated Bent-Over Rear Delt Raise",
+"sim": false,
+"img": [
+"cviky/seated-bent-over-rear-delt-raise-0.jpg",
+"cviky/seated-bent-over-rear-delt-raise-1.jpg"
+],
+"p": [
+"rdelt"
+],
+"s": [
+"midback",
+"traps"
+],
+"tips": [
+"Předklon s rovnými zády, lokty lehce pokrčené.",
+"Ruce veď do stran a nahoru, mysli na lokty.",
+"Lehká váha a kontrola, bez trhání."
+]
+},
+"reverse pec deck": {
+"db": "Reverse Machine Flyes",
+"sim": false,
+"img": [
+"cviky/reverse-machine-flyes-0.jpg",
+"cviky/reverse-machine-flyes-1.jpg"
+],
+"p": [
+"rdelt"
+],
+"s": [
+"midback",
+"traps"
+],
+"tips": [
+"Hrudník na opěrce, rukojeti v úrovni ramen.",
+"Ruce veď obloukem dozadu.",
+"Nestahuj lopatky moc, ať pracují zadní delty."
+]
+},
+"facepull": {
+"db": "Face Pull",
+"sim": false,
+"img": [
+"cviky/face-pull-0.jpg",
+"cviky/face-pull-1.jpg"
+],
+"p": [
+"rdelt"
+],
+"s": [
+"midback",
+"traps"
+],
+"tips": [
+"Lano v úrovni obličeje, úchop nadhmatem.",
+"Táhni k očím a lokty roztáhni do stran.",
+"Na konci vytoč ruce dozadu, jako bys ukazoval svaly."
+]
+},
+"cable crunch": {
+"db": "Cable Crunch",
+"sim": false,
+"img": [
+"cviky/cable-crunch-0.jpg",
+"cviky/cable-crunch-1.jpg"
+],
+"p": [
+"abs"
+],
+"s": [],
+"tips": [
+"Klekni, lano drž u hlavy.",
+"Stáčej se obratel po obratli, lokty ke kolenům.",
+"Netáhni rukama ani boky, práce je v břiše."
+]
+},
+"machine crunch": {
+"db": "Ab Crunch Machine",
+"sim": false,
+"img": [
+"cviky/ab-crunch-machine-0.jpg",
+"cviky/ab-crunch-machine-1.jpg"
+],
+"p": [
+"abs"
+],
+"s": [],
+"tips": [
+"Nastav sedák tak, aby se stroj točil v úrovni břicha.",
+"Stáčej trup dolů, vydechni.",
+"Pomalu zpět."
+]
+},
+"weighted sit-ups": {
+"db": "Sit-Up",
+"sim": true,
+"img": [
+"cviky/sit-up-0.jpg",
+"cviky/sit-up-1.jpg"
+],
+"p": [
+"abs"
+],
+"s": [],
+"tips": [
+"Kotouč nebo jednoručku drž na hrudi.",
+"Zvedej se pomalu, bez trhání hlavou.",
+"Dolů pod kontrolou."
+]
+},
+"wrist curls": {
+"db": "Palms-Up Barbell Wrist Curl Over A Bench",
+"sim": false,
+"img": [
+"cviky/palms-up-barbell-wrist-curl-over-a-bench-0.jpg",
+"cviky/palms-up-barbell-wrist-curl-over-a-bench-1.jpg"
+],
+"p": [
+"forearms"
+],
+"s": [],
+"tips": [
+"Předloktí na stehnech nebo lavici, dlaně nahoru.",
+"Osu nech skutálet až do prstů a zase zpět.",
+"Pomalu, s protažením na obou koncích."
+]
+},
+"grippers": {
+"db": null,
+"sim": false,
+"img": [],
+"p": [
+"forearms"
+],
+"s": [],
+"tips": [
+"Sevři úplně, na chvilku podrž.",
+"Povoluj pomalu.",
+"Ideálně doma, ne před tréninkem."
+]
+}
+}

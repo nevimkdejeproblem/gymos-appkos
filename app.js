@@ -68,6 +68,74 @@ function parsePlan(txt) {
   }
   return { days: days.filter(d => d.name !== EXTRA_DAY), extra: days.find(d => d.name === EXTRA_DAY) || null };
 }
+/* ---------- návody ke cvikům (fotky: free-exercise-db, volné dílo) ---------- */
+let CVIKY = {};
+async function loadCviky() {
+  try { const r = await fetch('cviky.json'); if (r.ok) CVIKY = await r.json(); } catch (e) { /* offline bez cache */ }
+}
+const MUSCLE_CZ = { chest: 'prsní svaly', fdelt: 'přední ramena', sdelt: 'boční ramena', rdelt: 'zadní ramena', biceps: 'biceps', triceps: 'triceps',
+  forearms: 'předloktí', abs: 'břicho', quads: 'přední stehna', adductors: 'vnitřní stehna', hamstrings: 'zadní stehna', glutes: 'hýždě',
+  calves: 'lýtka', lats: 'široký sval zádový', midback: 'střed zad', traps: 'trapézy', lowerback: 'spodní záda' };
+function muscleMap(p, s) {
+  const col = m => p.includes(m) ? 'var(--accent)' : s.includes(m) ? 'rgba(51,140,237,.42)' : 'var(--line)';
+  const E = (m, cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col(m)}"/>`;
+  const P = (m, d) => `<path d="${d}" fill="${col(m)}"/>`;
+  const base = `<circle cx="50" cy="13" r="9" fill="var(--surface-2)"/><rect x="45" y="20" width="10" height="8" fill="var(--surface-2)"/>
+    <rect x="33" y="30" width="34" height="68" rx="12" fill="var(--surface-2)"/>
+    <rect x="19" y="34" width="12" height="66" rx="6" fill="var(--surface-2)"/><rect x="69" y="34" width="12" height="66" rx="6" fill="var(--surface-2)"/>
+    <rect x="35" y="96" width="14" height="96" rx="7" fill="var(--surface-2)"/><rect x="51" y="96" width="14" height="96" rx="7" fill="var(--surface-2)"/>`;
+  const front = `<g>${base}
+    ${P('traps', 'M44 27 L36 33 L44 33Z')}${P('traps', 'M56 27 L64 33 L56 33Z')}
+    ${E('sdelt', 26, 40, 5, 7)}${E('sdelt', 74, 40, 5, 7)}
+    ${E('fdelt', 31, 38, 5, 6)}${E('fdelt', 69, 38, 5, 6)}
+    <rect x="36" y="35" width="13" height="18" rx="5" fill="${col('chest')}"/><rect x="51" y="35" width="13" height="18" rx="5" fill="${col('chest')}"/>
+    ${E('biceps', 25, 57, 4.5, 10)}${E('biceps', 75, 57, 4.5, 10)}
+    ${E('forearms', 25, 83, 4, 12)}${E('forearms', 75, 83, 4, 12)}
+    <rect x="42" y="56" width="16" height="36" rx="5" fill="${col('abs')}"/>
+    <path d="M42 68H58M42 80H58M50 56V92" stroke="var(--surface)" stroke-width="1"/>
+    ${E('quads', 42, 128, 6.5, 22)}${E('quads', 58, 128, 6.5, 22)}
+    ${E('adductors', 48.3, 112, 1.8, 10)}${E('adductors', 51.7, 112, 1.8, 10)}
+    ${E('calves', 42, 170, 4.5, 13)}${E('calves', 58, 170, 4.5, 13)}</g>`;
+  const back = `<g transform="translate(100 0)">${base}
+    ${P('traps', 'M50 24 L36 34 L44 40 L50 52 L56 40 L64 34Z')}
+    ${E('sdelt', 26, 40, 5, 7)}${E('sdelt', 74, 40, 5, 7)}
+    ${E('rdelt', 31, 38, 5, 6)}${E('rdelt', 69, 38, 5, 6)}
+    ${P('midback', 'M44 42 L50 54 L56 42 L58 58 L42 58Z')}
+    ${P('lats', 'M36 42 L43 46 L44 76 L37 68Z')}${P('lats', 'M64 42 L57 46 L56 76 L63 68Z')}
+    <rect x="45" y="61" width="10" height="27" rx="4" fill="${col('lowerback')}"/>
+    ${E('triceps', 25, 57, 4.5, 10)}${E('triceps', 75, 57, 4.5, 10)}
+    ${E('forearms', 25, 83, 4, 12)}${E('forearms', 75, 83, 4, 12)}
+    ${E('glutes', 43, 102, 7, 9)}${E('glutes', 57, 102, 7, 9)}
+    ${E('hamstrings', 42, 132, 6, 18)}${E('hamstrings', 58, 132, 6, 18)}
+    ${E('calves', 42, 168, 5.5, 13)}${E('calves', 58, 168, 5.5, 13)}</g>`;
+  return `<svg viewBox="0 0 200 200" class="mmap" role="img" aria-label="Zapojené svaly">${front}${back}
+    <text x="50" y="199" text-anchor="middle">zepředu</text><text x="150" y="199" text-anchor="middle">zezadu</text></svg>`;
+}
+function infoSheet(name, onBack) {
+  const c = CVIKY[name];
+  const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' exercise form');
+  const back = onBack ? `<button class="btn btn-big" data-back style="margin-top:8px">← Zpět na výběr cviku</button>` : '';
+  if (!c) return openSheet(`<h3 style="text-transform:capitalize">${esc(name)}</h3>
+    <p class="muted">K tomuhle cviku zatím nemám fotky ani návod.</p>
+    <a class="btn btn-big" style="display:block;text-align:center;text-decoration:none" href="${yt}" target="_blank" rel="noopener">▶ Video na YouTube</a>${back}
+    <button class="btn btn-big btn-ghost" data-close style="margin-top:8px">Zavřít</button>`, ev => { if (ev.target.closest('[data-back]')) onBack(); });
+  openSheet(`
+    <h3 style="text-transform:capitalize;margin-bottom:4px">${esc(name)}</h3>
+    ${c.sim ? `<div class="muted small" style="margin-bottom:8px">📷 Na fotkách je podobný cvik (${esc(c.db)}).</div>` : ''}
+    ${c.img.length ? `<div class="cmp">${c.img.map((src, k) => `<figure><img src="${src}" alt="${k ? 'Konec pohybu' : 'Začátek pohybu'}" loading="lazy"><figcaption>${k ? '2. konec' : '1. začátek'}</figcaption></figure>`).join('')}</div>`
+      : `<div class="muted small">Fotky k tomuhle cviku v databázi nejsou.</div>`}
+    <div class="mm-wrap">${muscleMap(c.p, c.s)}
+      <div class="small"><div><i class="dot" style="background:var(--accent)"></i><b>Hlavně:</b> ${c.p.map(m => MUSCLE_CZ[m]).join(', ')}</div>
+      ${c.s.length ? `<div style="margin-top:4px"><i class="dot" style="background:rgba(51,140,237,.42)"></i><b>Pomáhají:</b> ${c.s.map(m => MUSCLE_CZ[m]).join(', ')}</div>` : ''}</div></div>
+    <h3 style="margin-top:14px">Technika</h3>
+    <ul class="tips">${c.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <a class="btn btn-big" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="${yt}" target="_blank" rel="noopener">▶ Video na YouTube</a>
+    ${back}
+    <button class="btn btn-big btn-ghost" data-close style="margin-top:8px">Zavřít</button>
+    ${c.img.length ? `<div class="muted" style="font-size:11px;margin-top:10px">Fotky: free-exercise-db (volné dílo)</div>` : ''}`,
+    ev => { if (ev.target.closest('[data-back]')) onBack(); });
+}
+
 async function loadPlan() {
   let txt = null;
   try {
@@ -211,7 +279,7 @@ function renderWorkout() {
             <div class="slot-type">${esc(e.type)} · ${e.sets.length}× ${e.min === e.max ? e.min : `${e.min}–${e.max}`} opak.</div>
             <div class="ex-name">${esc(e.ex)}</div>
           </div>
-          <button class="btn-sm" data-act="swap">🔄 Vyměnit</button>
+          <span class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn-sm" data-act="info" aria-label="Jak na cvik">ℹ️</button><button class="btn-sm" data-act="swap">🔄 Vyměnit</button></span>
         </div>
         <div data-last></div>
         ${i === firstIdx ? `<div class="warm" data-warm></div>` : ''}
@@ -238,6 +306,7 @@ function renderWorkout() {
     if (a === 'finish') return finishSheet();
     if (a === 'extra') return extraSheet();
     if (a === 'swap') return swapSheet(i);
+    if (a === 'info') return infoSheet(S.current.entries[i].ex);
     const e = w.entries[i];
     if (a === 'addset') { const l = e.sets[e.sets.length - 1]; e.sets.push({ w: l ? l.w : '', r: '', p: REST_DEFAULT }); }
     if (a === 'p-minus' || a === 'p-plus' || a === 'p-start') {
@@ -382,6 +451,7 @@ function swapSheet(i) {
           <span><b style="text-transform:capitalize">${esc(o)}</b><br><span class="muted small">${lp ? `${czDate(lp.w.date)}: ${esc(compactStr(lp.e))}` : 'zatím nezapsáno'}</span></span>
           ${o === e.ex ? '<span>✓</span>' : ''}
         </button>
+        <button class="star" data-info="${esc(o)}" aria-label="Jak na cvik">ℹ️</button>
         ${slot.options.includes(o) ? `<button class="star" data-fav="${esc(o)}" aria-label="Nastavit jako výchozí">${o === fav ? '⭐' : '☆'}</button>` : ''}
       </div>`;
     }).join('')}</div>
@@ -389,6 +459,8 @@ function swapSheet(i) {
       <div class="row" style="flex-wrap:nowrap"><input id="custom-ex" placeholder="např. smith machine bench"><button class="btn" data-custom>OK</button></div></div>
     <button class="btn btn-big btn-ghost" data-close>Zavřít</button>`, ev => {
     const p = ev.target.closest('[data-pick]');
+    const inf = ev.target.closest('[data-info]');
+    if (inf) return infoSheet(inf.dataset.info, () => swapSheet(i));
     const f = ev.target.closest('[data-fav]');
     if (f) { S.favs[slot.key] = f.dataset.fav; save(); toast('⭐ Výchozí cvik uložen'); return swapSheet(i); }
     let name = p ? p.dataset.pick : null;
@@ -858,7 +930,7 @@ function renderNastaveni() {
     </div>
     <div class="card">
       <h3>ℹ️ O appce</h3>
-      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 3 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
+      <p class="muted small" style="margin-top:0">Gymos Appkos · verze 4 · ${S.workouts.length} tréninků, ${S.cardio.length} kardio, ${S.body.length} vážení</p>
       <button class="btn btn-danger btn-sm" data-act="wipe">Smazat všechna data</button>
     </div>`;
   v.onchange = ev => {
@@ -908,7 +980,7 @@ function importBackup(file) {
 
 /* ---------- start ---------- */
 (async function init() {
-  await loadPlan();
+  await Promise.all([loadPlan(), loadCviky()]);
   render();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
